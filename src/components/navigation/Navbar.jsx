@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { siteContent } from '../../data/siteContent';
+import { handleSectionNavigation } from '../../app/navigation';
 import './Navbar.css';
 
 export function Navbar({
@@ -52,27 +53,14 @@ export function Navbar({
     return undefined;
   }, [menuOpen, navToggleRef, setMenuOpen]);
 
-  const handleNavClick = (event, item) => {
-    event.preventDefault();
-    setMenuOpen(false);
-
-    if (location.pathname === '/') {
-      const targetEl = document.getElementById(item.sectionId);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      if (item.sectionId === 'top') {
-        window.history.replaceState(null, '', '/');
-      } else {
-        window.history.replaceState(null, '', `/#${item.sectionId}`);
-      }
-      return;
-    }
-
-    navigate(item.to);
-  };
+  const onNavClick = (event, item) =>
+    handleSectionNavigation({
+      event,
+      item,
+      location,
+      navigate,
+      onBeforeNavigate: () => setMenuOpen(false),
+    });
 
   const isNavActive = (item) => {
     if (location.pathname === '/') {
@@ -102,7 +90,7 @@ export function Navbar({
                   className={`site-nav__link ${
                     isNavActive(item) ? 'site-nav__link--active' : ''
                   }`.trim()}
-                  onClick={(event) => handleNavClick(event, item)}
+                  onClick={(event) => onNavClick(event, item)}
                 >
                   {item.label}
                 </a>
@@ -138,7 +126,7 @@ export function Navbar({
                   ref={idx === 0 ? firstLinkRef : undefined}
                   href={item.to}
                   className="mobile-drawer__link"
-                  onClick={(event) => handleNavClick(event, item)}
+                  onClick={(event) => onNavClick(event, item)}
                 >
                   <span className="mobile-drawer__index">
                     {String(idx + 1).padStart(2, '0')}

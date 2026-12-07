@@ -1,0 +1,25 @@
+export function handleSectionNavigation({
+  event,
+  item,
+  location,
+  navigate,
+  onBeforeNavigate,
+}) {
+  event.preventDefault();
+  if (onBeforeNavigate) onBeforeNavigate();
+
+  if (location.pathname === '/') {
+    const targetEl = document.getElementById(item.sectionId);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const nextUrl = item.sectionId === 'top' ? '/' : `/#${item.sectionId}`;
+    window.history.replaceState(null, '', nextUrl);
+    return;
+  }
+
+  navigate(item.to);
+}

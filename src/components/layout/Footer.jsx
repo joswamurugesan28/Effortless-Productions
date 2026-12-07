@@ -1,5 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { siteContent } from '../../data/siteContent';
+import { handleSectionNavigation } from '../../app/navigation';
 import './Footer.css';
 
 export function Footer() {
@@ -7,27 +8,6 @@ export function Footer() {
   const location = useLocation();
   const navigate = useNavigate();
   const socials = siteContent.contact.socials || [];
-
-  const handleNavClick = (event, item) => {
-    event.preventDefault();
-
-    if (location.pathname === '/') {
-      const targetEl = document.getElementById(item.sectionId);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      if (item.sectionId === 'top') {
-        window.history.replaceState(null, '', '/');
-      } else {
-        window.history.replaceState(null, '', `/#${item.sectionId}`);
-      }
-      return;
-    }
-
-    navigate(item.to);
-  };
 
   const handleBackToTop = (event) => {
     event.preventDefault();
@@ -53,7 +33,9 @@ export function Footer() {
                 key={item.label}
                 href={item.to}
                 className="site-footer__nav-link"
-                onClick={(event) => handleNavClick(event, item)}
+                onClick={(event) =>
+                  handleSectionNavigation({ event, item, location, navigate })
+                }
               >
                 {item.label}
               </a>

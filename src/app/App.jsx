@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from '../components/navigation/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { BrandWordmark } from '../components/ui/BrandWordmark';
@@ -54,11 +55,13 @@ export function App() {
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: 'auto' });
         }
+        ScrollTrigger.refresh();
       });
       return () => window.cancelAnimationFrame(timer);
     }
 
     window.scrollTo({ top: 0, behavior: 'auto' });
+    ScrollTrigger.refresh();
     return undefined;
   }, [location.pathname, location.hash]);
 

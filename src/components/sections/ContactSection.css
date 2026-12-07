@@ -119,6 +119,12 @@
   color: var(--text-stone);
 }
 
+@media (max-width: 1120px) {
+  .contact__enquiry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1023px) {
   .contact__lead {
     grid-column: 1 / 6;
@@ -126,10 +132,6 @@
 
   .contact__channels {
     grid-column: 6 / 13;
-  }
-
-  .contact__enquiry-grid {
-    grid-template-columns: 1fr;
   }
 }
 
