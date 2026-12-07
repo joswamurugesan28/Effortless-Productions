@@ -10,25 +10,26 @@ function computeWordmarkMetrics(titleEl, navContainerEl) {
   const width = titleEl.offsetWidth || 1;
   const height = titleEl.offsetHeight || 1;
 
-  const computedTitleStyle = window.getComputedStyle(titleEl.firstElementChild || titleEl);
+  const computedTitleStyle = window.getComputedStyle(
+    titleEl.firstElementChild || titleEl
+  );
   const currentFontPx = parseFloat(computedTitleStyle.fontSize) || 48;
 
   const headerHeight = vw < 768 ? 64 : 76;
-  const targetFontPx = vw < 768 ? 13.5 : 17.5;
+  const targetFontPx = vw < 768 ? 12.5 : vw < 1024 ? 15 : 17.5;
   const navScale = Math.min(1, targetFontPx / currentFontPx);
 
   let navLeft = 20;
   if (navContainerEl) {
     const containerRect = navContainerEl.getBoundingClientRect();
-    const containerPaddingLeft = parseFloat(
-      window.getComputedStyle(navContainerEl).paddingLeft
-    ) || 0;
+    const containerPaddingLeft =
+      parseFloat(window.getComputedStyle(navContainerEl).paddingLeft) || 0;
     navLeft = containerRect.left + containerPaddingLeft;
   }
 
-  const heroX = Math.max(16, (vw - width) / 2);
+  const heroX = Math.max(12, Math.round((vw - width) / 2));
   const heroY = Math.round(vh * 0.47 - height * 0.5);
-  const navX = navLeft;
+  const navX = Math.round(navLeft);
   const navY = Math.round((headerHeight - height * navScale) / 2);
 
   return {
@@ -108,12 +109,14 @@ export function useHeroChoreography({
       const ctx = gsap.context(() => {
         const veilEl = heroEl.querySelector('.hero__veil');
         const imgEl = heroEl.querySelector('.hero__img');
+        const contentEl = heroEl.querySelector('.hero__content');
         const taglineEl = heroEl.querySelector('.hero__tagline');
         const scrollEl = heroEl.querySelector('.hero__scroll');
         const chars = titleEl.querySelectorAll('.brand-wordmark__char');
         const navItems = rootEl.querySelectorAll('.site-nav__item');
 
         const startedScrolled = window.scrollY > 40;
+        let introTl = null;
 
         if (startedScrolled) {
           if (veilEl) gsap.set(veilEl, { autoAlpha: 0 });
@@ -128,20 +131,21 @@ export function useHeroChoreography({
           if (taglineEl) gsap.set(taglineEl, { opacity: 0, y: 12 });
           if (scrollEl) gsap.set(scrollEl, { opacity: 0, y: 10 });
 
-          const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+          introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
           introTl
             .to(chars, {
               opacity: 1,
               y: 0,
-              duration: 0.52,
-              stagger: 0.026,
+              duration: 0.5,
+              stagger: 0.025,
+              clearProps: 'transform',
             })
             .to(
               veilEl,
               {
                 autoAlpha: 0,
-                duration: 0.95,
+                duration: 0.9,
                 ease: 'power2.inOut',
               },
               '-=0.12'
@@ -151,7 +155,7 @@ export function useHeroChoreography({
               {
                 scale: 1,
                 opacity: 1,
-                duration: 1.35,
+                duration: 1.3,
                 ease: 'power2.out',
               },
               '<'
@@ -161,25 +165,20 @@ export function useHeroChoreography({
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.75,
+                duration: 0.72,
                 stagger: 0.12,
+                clearProps: 'transform',
               },
-              '-=0.65'
+              '-=0.6'
             );
         }
 
-        // Keep initial wordmark aligned before ScrollTrigger runs and on refresh
-        const setStartMetrics = () => {
-          const m = computeWordmarkMetrics(titleEl, navContainerEl);
-          gsap.set(titleEl, {
-            x: m.heroX,
-            y: m.heroY,
-            scale: 1,
-          });
-        };
-
-        setStartMetrics();
-        ScrollTrigger.addEventListener('refreshInit', setStartMetrics);
+        const initialMetrics = computeWordmarkMetrics(titleEl, navContainerEl);
+        gsap.set(titleEl, {
+          x: initialMetrics.heroX,
+          y: initialMetrics.heroY,
+          scale: 1,
+        });
 
         let disposed = false;
         if (document.fonts && document.fonts.ready) {
@@ -198,6 +197,10 @@ export function useHeroChoreography({
             scrub: 0.35,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
+              if (self.progress > 0.02 && introTl && introTl.progress() < 1) {
+                introTl.progress(1);
+              }
+
               const interactive = self.progress > 0.35;
               const pointerValue = interactive ? 'auto' : 'none';
               navItems.forEach((item) => {
@@ -228,16 +231,6 @@ export function useHeroChoreography({
             0
           )
           .to(
-            [taglineEl, scrollEl],
-            {
-              opacity: 0,
-              y: -18,
-              ease: 'none',
-              duration: 0.38,
-            },
-            0
-          )
-          .to(
             imgEl,
             {
               yPercent: 10,
@@ -246,6 +239,20 @@ export function useHeroChoreography({
             },
             0
           );
+
+        if (contentEl) {
+          scrollTl.fromTo(
+            contentEl,
+            { opacity: 1, y: 0 },
+            {
+              opacity: 0,
+              y: -20,
+              ease: 'none',
+              duration: 0.38,
+            },
+            0
+          );
+        }
 
         if (backdropEl) {
           scrollTl.fromTo(
@@ -282,7 +289,6 @@ export function useHeroChoreography({
 
         return () => {
           disposed = true;
-          ScrollTrigger.removeEventListener('refreshInit', setStartMetrics);
         };
       }, rootRef);
 

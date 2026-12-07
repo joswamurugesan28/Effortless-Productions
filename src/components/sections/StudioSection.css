@@ -7,7 +7,7 @@
 .studio__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
   align-items: center;
 }
 
@@ -20,12 +20,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.75rem;
+  gap: 1.35rem;
 }
 
 .studio__heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  font-size: clamp(1.95rem, 3.6vw, 3.35rem);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.015em;
@@ -35,19 +35,20 @@
 
 .studio__description {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
   line-height: 1.7;
   color: var(--text-stone);
   max-width: 52ch;
 }
 
 .studio__philosophy {
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   padding-left: 1.35rem;
+  padding-block: 0.25rem;
   border-left: 1px solid var(--accent-bronze);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  font-size: clamp(1.35rem, 2.05vw, 1.8rem);
   font-weight: 400;
   line-height: 1.35;
   color: var(--text-ivory);
@@ -57,7 +58,8 @@
 @media (max-width: 1023px) {
   .studio__grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
+    gap: 2.5rem clamp(1.75rem, 4vw, 2.75rem);
+    align-items: center;
   }
 
   .studio__media {
@@ -66,13 +68,14 @@
 
   .studio__body {
     grid-column: 6 / 13;
+    gap: 1.15rem;
   }
 }
 
 @media (max-width: 767px) {
   .studio__grid {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .studio__media,
@@ -81,10 +84,15 @@
   }
 
   .studio__media {
-    max-width: 440px;
+    width: 100%;
+    max-width: 420px;
   }
 
   .studio__body {
-    gap: 1.35rem;
+    gap: 1.15rem;
+  }
+
+  .studio__philosophy {
+    margin-top: 0.5rem;
   }
 }
