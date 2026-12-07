@@ -1,8 +1,13 @@
 import { useRef } from 'react';
 import { Navbar } from './components/layout/Navbar';
+import { Footer } from './components/layout/Footer';
 import { BrandWordmark } from './components/ui/BrandWordmark';
 import { HeroSection } from './components/sections/HeroSection';
+import { StudioSection } from './components/sections/StudioSection';
+import { SelectedWorkSection } from './components/sections/SelectedWorkSection';
+import { ContactSection } from './components/sections/ContactSection';
 import { useHeroChoreography } from './hooks/useHeroChoreography';
+import { useSectionReveals } from './hooks/useSectionReveals';
 
 export function App() {
   const rootRef = useRef(null);
@@ -21,6 +26,8 @@ export function App() {
     navToggleRef,
   });
 
+  useSectionReveals(rootRef);
+
   return (
     <div ref={rootRef} className="app-shell">
       <a href="#main-content" className="skip-link">
@@ -37,7 +44,12 @@ export function App() {
 
       <main id="main-content">
         <HeroSection heroRef={heroRef} />
+        <StudioSection />
+        <SelectedWorkSection />
+        <ContactSection />
       </main>
+
+      <Footer />
     </div>
   );
 }
