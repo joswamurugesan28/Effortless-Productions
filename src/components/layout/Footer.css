@@ -1,40 +1,103 @@
 .site-footer {
   background-color: var(--bg-obsidian);
   border-top: 1px solid var(--border-umber);
-  padding-block: 2.25rem;
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
 }
 
-.site-footer__inner {
+.site-footer__top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1.25rem 2rem;
+  gap: 1.5rem 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-umber);
 }
 
 .site-footer__identity {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
+  flex-direction: column;
+  gap: 0.45rem;
 }
 
 .site-footer__brand {
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  letter-spacing: 0.05em;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-ivory);
 }
 
-.site-footer__meta {
+.site-footer__descriptor {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.site-footer__nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-stone);
+  transition: color 0.35s var(--ease-cinematic);
+}
+
+.site-footer__nav-link:hover,
+.site-footer__nav-link:focus-visible {
+  color: var(--accent-gold);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.75rem;
+}
+
+.site-footer__copyright {
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
-.site-footer__actions {
+.site-footer__right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1rem 2rem;
+}
+
+.site-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  .site-footer__top,
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__nav-link {
+    transition: none;
+  }
 }
