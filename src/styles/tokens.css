@@ -1,0 +1,43 @@
+:root {
+  /* Warm earthy dark palette */
+  --bg-void: #000000;
+  --bg-obsidian: #0c0907;
+  --bg-primary: #17120e;
+  --bg-surface: #211a14;
+  --bg-elevated: #2a2119;
+
+  /* Ink & typography colors */
+  --text-ivory: #eee4d4;
+  --text-stone: #b9a991;
+  --text-muted: #93836d;
+
+  /* Bronze & muted gold accents */
+  --accent-bronze: #bd8d51;
+  --accent-gold: #d5ab74;
+
+  /* Hairline architectural borders */
+  --border-umber: #4b3928;
+  --border-strong: #80603c;
+  --border-subtle: rgba(189, 141, 81, 0.22);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Fluid spacing & layout */
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --section-space: clamp(5rem, 11vw, 10rem);
+  --max-width: 1360px;
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-height: 64px;
+  }
+}

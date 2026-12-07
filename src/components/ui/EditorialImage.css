@@ -1,0 +1,27 @@
+.editorial-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--border-umber);
+}
+
+.editorial-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-cinematic);
+}
+
+.editorial-frame--interactive:hover .editorial-frame__img {
+  transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-frame__img {
+    transition: none;
+  }
+
+  .editorial-frame--interactive:hover .editorial-frame__img {
+    transform: none;
+  }
+}
