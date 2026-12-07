@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function computeWordmarkMetrics(titleEl, navContainerEl) {
+export function computeWordmarkMetrics(titleEl, navContainerEl) {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const width = titleEl.offsetWidth || 1;
@@ -41,30 +41,74 @@ function computeWordmarkMetrics(titleEl, navContainerEl) {
   };
 }
 
-export function useHeroChoreography({
+export function useHeroAnimation({
   rootRef,
   heroRef,
   titleRef,
   navContainerRef,
   headerBackdropRef,
   navToggleRef,
+  isHome,
+  hasPlayedIntroRef,
+  skipIntroOnEntry,
 }) {
   useLayoutEffect(() => {
     const rootEl = rootRef.current;
-    const heroEl = heroRef.current;
     const titleEl = titleRef.current;
     const navContainerEl = navContainerRef.current;
     const backdropEl = headerBackdropRef.current;
     const toggleEl = navToggleRef.current;
 
-    if (!rootEl || !heroEl || !titleEl) return undefined;
+    if (!rootEl || !titleEl) return undefined;
+
+    const navItems = rootEl.querySelectorAll('.site-nav__item');
+
+    // Non-home routes: dock wordmark immediately in top-left and reveal navigation
+    if (!isHome) {
+      const ctx = gsap.context(() => {
+        const chars = titleEl.querySelectorAll('.brand-wordmark__char');
+        gsap.set(chars, { opacity: 1, y: 0 });
+        gsap.set(navItems, { opacity: 1, y: 0, pointerEvents: 'auto' });
+        if (toggleEl) gsap.set(toggleEl, { opacity: 1, pointerEvents: 'auto' });
+        if (backdropEl) gsap.set(backdropEl, { opacity: 1 });
+
+        const syncDockedWordmark = () => {
+          const m = computeWordmarkMetrics(titleEl, navContainerEl);
+          gsap.set(titleEl, {
+            x: m.navX,
+            y: m.navY,
+            scale: m.navScale,
+          });
+        };
+
+        syncDockedWordmark();
+        window.addEventListener('resize', syncDockedWordmark);
+
+        let disposed = false;
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            if (!disposed) syncDockedWordmark();
+          });
+        }
+
+        return () => {
+          disposed = true;
+          window.removeEventListener('resize', syncDockedWordmark);
+        };
+      }, rootRef);
+
+      return () => ctx.revert();
+    }
+
+    // Home route: preserve approved intro choreography & ScrollTrigger wordmark transformation
+    const heroEl = heroRef.current;
+    if (!heroEl) return undefined;
 
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: reduce)', () => {
       const veilEl = heroEl.querySelector('.hero__veil');
       const chars = titleEl.querySelectorAll('.brand-wordmark__char');
-      const navItems = rootEl.querySelectorAll('.site-nav__item');
 
       if (veilEl) gsap.set(veilEl, { autoAlpha: 0 });
       gsap.set(chars, { opacity: 1, y: 0 });
@@ -113,9 +157,10 @@ export function useHeroChoreography({
         const taglineEl = heroEl.querySelector('.hero__tagline');
         const scrollEl = heroEl.querySelector('.hero__scroll');
         const chars = titleEl.querySelectorAll('.brand-wordmark__char');
-        const navItems = rootEl.querySelectorAll('.site-nav__item');
 
-        const startedScrolled = window.scrollY > 40;
+        const startedScrolled =
+          window.scrollY > 40 || skipIntroOnEntry || hasPlayedIntroRef.current;
+
         let introTl = null;
 
         if (startedScrolled) {
@@ -124,6 +169,7 @@ export function useHeroChoreography({
           if (imgEl) gsap.set(imgEl, { scale: 1, opacity: 1 });
           if (taglineEl) gsap.set(taglineEl, { opacity: 1, y: 0 });
           if (scrollEl) gsap.set(scrollEl, { opacity: 1, y: 0 });
+          hasPlayedIntroRef.current = true;
         } else {
           if (veilEl) gsap.set(veilEl, { autoAlpha: 1 });
           gsap.set(chars, { opacity: 0, y: 14 });
@@ -131,7 +177,12 @@ export function useHeroChoreography({
           if (taglineEl) gsap.set(taglineEl, { opacity: 0, y: 12 });
           if (scrollEl) gsap.set(scrollEl, { opacity: 0, y: 10 });
 
-          introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+          introTl = gsap.timeline({
+            defaults: { ease: 'power3.out' },
+            onComplete: () => {
+              hasPlayedIntroRef.current = true;
+            },
+          });
 
           introTl
             .to(chars, {
@@ -199,6 +250,7 @@ export function useHeroChoreography({
             onUpdate: (self) => {
               if (self.progress > 0.02 && introTl && introTl.progress() < 1) {
                 introTl.progress(1);
+                hasPlayedIntroRef.current = true;
               }
 
               const interactive = self.progress > 0.35;
@@ -296,5 +348,15 @@ export function useHeroChoreography({
     });
 
     return () => mm.revert();
-  }, [rootRef, heroRef, titleRef, navContainerRef, headerBackdropRef, navToggleRef]);
+  }, [
+    rootRef,
+    heroRef,
+    titleRef,
+    navContainerRef,
+    headerBackdropRef,
+    navToggleRef,
+    isHome,
+    hasPlayedIntroRef,
+    skipIntroOnEntry,
+  ]);
 }

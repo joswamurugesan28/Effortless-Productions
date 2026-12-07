@@ -4,17 +4,18 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function useSectionReveals(rootRef) {
+export function useScrollAnimations(scopeRef, triggerKey) {
   useLayoutEffect(() => {
-    const rootEl = rootRef.current;
-    if (!rootEl) return undefined;
+    const scopeEl = scopeRef.current;
+    if (!scopeEl) return undefined;
 
     const mm = gsap.matchMedia();
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        const upEls = gsap.utils.toArray('[data-reveal="up"]', rootEl);
-        const ruleEls = gsap.utils.toArray('[data-reveal="rule"]', rootEl);
+        const upEls = gsap.utils.toArray('[data-reveal="up"]', scopeEl);
+        const imageEls = gsap.utils.toArray('[data-reveal="image"]', scopeEl);
+        const ruleEls = gsap.utils.toArray('[data-reveal="rule"]', scopeEl);
 
         upEls.forEach((el) => {
           gsap.fromTo(
@@ -23,8 +24,27 @@ export function useSectionReveals(rootRef) {
             {
               opacity: 1,
               y: 0,
-              duration: 0.9,
+              duration: 0.85,
               ease: 'power3.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 87%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        imageEls.forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, scale: 0.985 },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 1.05,
+              ease: 'power2.out',
               clearProps: 'transform',
               scrollTrigger: {
                 trigger: el,
@@ -41,7 +61,7 @@ export function useSectionReveals(rootRef) {
             { scaleX: 0 },
             {
               scaleX: 1,
-              duration: 0.95,
+              duration: 0.9,
               ease: 'power2.inOut',
               scrollTrigger: {
                 trigger: el,
@@ -51,11 +71,11 @@ export function useSectionReveals(rootRef) {
             }
           );
         });
-      }, rootRef);
+      }, scopeRef);
 
       return () => ctx.revert();
     });
 
     return () => mm.revert();
-  }, [rootRef]);
+  }, [scopeRef, triggerKey]);
 }

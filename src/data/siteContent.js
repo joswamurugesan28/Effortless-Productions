@@ -9,9 +9,10 @@ export const siteContent = {
     heroTagline: 'Creating worlds beyond the ordinary.',
   },
   navigation: [
-    { label: 'Studio', href: '#studio' },
-    { label: 'TRICKED!', href: '#work' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'HOME', to: '/', sectionId: 'top' },
+    { label: 'STUDIO', to: '/#studio', sectionId: 'studio' },
+    { label: 'GAMES', to: '/#games', sectionId: 'games' },
+    { label: 'CONTACT', to: '/#contact', sectionId: 'contact' },
   ],
   hero: {
     image: {
@@ -24,10 +25,11 @@ export const siteContent = {
   },
   studio: {
     id: 'studio',
-    eyebrow: '01 / The Studio',
+    eyebrow: '01 / Studio Introduction',
     heading: 'Curiosity is our starting point. The extraordinary is where we go.',
     description:
       'Effortless Productions is an independent creative studio exploring games, storytelling, visual experiences and interactive media. We follow ideas beyond familiar boundaries, shaping them into worlds you can feel, play and get lost in.',
+    // Configurable studio philosophy — update here if the studio statement evolves.
     philosophy:
       'We don’t simply create experiences. We create worlds worth entering.',
     image: {
@@ -37,15 +39,54 @@ export const siteContent = {
       alt: 'Close-up sculptural form with a sharply lit bronze-gold surface rising from near-black darkness.',
     },
   },
-  work: {
-    id: 'work',
-    eyebrow: '02 / Selected Work',
-    project: {
+  disciplines: {
+    id: 'disciplines',
+    eyebrow: '02 / Creative Disciplines',
+    heading: 'Four pillars of exploration.',
+    items: [
+      {
+        index: '01',
+        title: 'Game Development',
+        axis: 'Playable Systems & Worlds',
+        treatment: 'monument',
+      },
+      {
+        index: '02',
+        title: 'Interactive Experiences',
+        axis: 'Responsive Environments',
+        treatment: 'offset',
+      },
+      {
+        index: '03',
+        title: 'Visual Storytelling',
+        axis: 'Atmosphere & Narrative Form',
+        treatment: 'framed',
+      },
+      {
+        index: '04',
+        title: 'Experimental Media',
+        axis: 'Uncharted Creative Territory',
+        treatment: 'horizon',
+      },
+    ],
+  },
+  projectsSection: {
+    id: 'games',
+    eyebrow: '03 / Projects',
+    exploreLabel: 'Explore Project',
+  },
+  // Future projects can be appended here; only announced projects are displayed.
+  projects: [
+    {
+      slug: 'tricked',
       title: 'TRICKED!',
-      status: 'Active Project',
-      discipline: 'Interactive Game',
-      summary:
-        'An original game project currently in active development at Effortless Productions.',
+      label: 'CURRENT PROJECT',
+      announced: true,
+      isCurrent: true,
+      shortDescription:
+        'An original game currently in development at Effortless Productions.',
+      presentationNote:
+        'TRICKED! is our current active project. Further world, gameplay, and release details will be shared here as official announcements are ready.',
       image: {
         src: trickedArtImg,
         width: 1672,
@@ -53,19 +94,45 @@ export const siteContent = {
         alt: 'Surreal bronze-toned floating stone pathway and staircase ascending toward a glowing arched doorway with a lone figure.',
       },
     },
+  ],
+  team: {
+    id: 'team',
+    eyebrow: '04 / The Team',
+    heading: 'The people behind the studio.',
+    // Visibility options: 'placeholder' | 'hidden'. Automatically shows members if array is non-empty.
+    emptyVisibility: 'placeholder',
+    placeholderTitle: 'Studio collective profiles forthcoming.',
+    placeholderNote:
+      'Team member introductions, roles, and portraits are configurable here and will appear once officially published.',
+    // Populate with { id, name, role, bio, image: { src, alt, width, height } }
+    members: [],
   },
   contact: {
     id: 'contact',
-    eyebrow: '03 / Contact',
-    heading: 'Correspondence & inquiries.',
-    note: 'Connect with Effortless Productions regarding our creative work and upcoming interactive worlds.',
-    // Configurable official details — leave null / [] until provided.
-    email: null,
+    eyebrow: '05 / Contact',
+    heading: 'Correspondence & enquiries.',
+    note: 'Reach out to Effortless Productions for general studio enquiries or creative collaborations.',
+    // Configurable official channels — leave null / [] until verified details are provided.
+    generalEmail: null,
+    collaborationEmail: null,
     socials: [],
-    unconfiguredLabel: 'Official contact details are configurable and awaiting studio confirmation.',
+    unconfiguredNotice:
+      'Official studio email addresses and social channels are configurable and will be published here once confirmed.',
   },
   footer: {
-    note: 'Independent Creative Studio',
+    studioDescriptor: 'Independent Game Development Studio',
     backToTopLabel: 'Return to top',
   },
 };
+
+export function getAnnouncedProjects() {
+  return siteContent.projects.filter((project) => project.announced);
+}
+
+export function getCurrentProject() {
+  return (
+    getAnnouncedProjects().find((project) => project.isCurrent) ||
+    getAnnouncedProjects()[0] ||
+    null
+  );
+}

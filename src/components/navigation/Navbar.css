@@ -29,7 +29,7 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.5rem, 3vw, 2.75rem);
+  gap: clamp(1.4rem, 2.8vw, 2.5rem);
 }
 
 .site-nav__item {
@@ -68,12 +68,14 @@
 }
 
 .site-nav__link:hover,
-.site-nav__link:focus-visible {
+.site-nav__link:focus-visible,
+.site-nav__link--active {
   color: var(--text-ivory);
 }
 
 .site-nav__link:hover::after,
-.site-nav__link:focus-visible::after {
+.site-nav__link:focus-visible::after,
+.site-nav__link--active::after {
   transform: scaleX(1);
 }
 

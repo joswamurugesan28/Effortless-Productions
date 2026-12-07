@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { siteContent } from '../../data/siteContent';
 import './Navbar.css';
 
@@ -11,6 +12,8 @@ export function Navbar({
 }) {
   const firstLinkRef = useRef(null);
   const wasOpenRef = useRef(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (menuOpen) {
@@ -49,7 +52,38 @@ export function Navbar({
     return undefined;
   }, [menuOpen, navToggleRef, setMenuOpen]);
 
-  const handleClose = () => setMenuOpen(false);
+  const handleNavClick = (event, item) => {
+    event.preventDefault();
+    setMenuOpen(false);
+
+    if (location.pathname === '/') {
+      const targetEl = document.getElementById(item.sectionId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (item.sectionId === 'top') {
+        window.history.replaceState(null, '', '/');
+      } else {
+        window.history.replaceState(null, '', `/#${item.sectionId}`);
+      }
+      return;
+    }
+
+    navigate(item.to);
+  };
+
+  const isNavActive = (item) => {
+    if (location.pathname === '/') {
+      if (item.sectionId === 'top' && !location.hash) return true;
+      return location.hash === `#${item.sectionId}`;
+    }
+    if (item.sectionId === 'games' && location.pathname.startsWith('/games')) {
+      return true;
+    }
+    return location.pathname === `/${item.sectionId}`;
+  };
 
   return (
     <>
@@ -62,8 +96,14 @@ export function Navbar({
         <div ref={navContainerRef} className="container site-header__inner">
           <nav className="site-nav" aria-label="Primary navigation">
             {siteContent.navigation.map((item) => (
-              <div key={item.href} className="site-nav__item">
-                <a href={item.href} className="site-nav__link">
+              <div key={item.label} className="site-nav__item">
+                <a
+                  href={item.to}
+                  className={`site-nav__link ${
+                    isNavActive(item) ? 'site-nav__link--active' : ''
+                  }`.trim()}
+                  onClick={(event) => handleNavClick(event, item)}
+                >
                   {item.label}
                 </a>
               </div>
@@ -93,12 +133,12 @@ export function Navbar({
         >
           <ul className="mobile-drawer__list">
             {siteContent.navigation.map((item, idx) => (
-              <li key={item.href}>
+              <li key={item.label}>
                 <a
                   ref={idx === 0 ? firstLinkRef : undefined}
-                  href={item.href}
+                  href={item.to}
                   className="mobile-drawer__link"
-                  onClick={handleClose}
+                  onClick={(event) => handleNavClick(event, item)}
                 >
                   <span className="mobile-drawer__index">
                     {String(idx + 1).padStart(2, '0')}
