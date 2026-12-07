@@ -1,7 +1,7 @@
 import { siteContent } from '../../data/siteContent';
 import './BrandWordmark.css';
 
-export function BrandWordmark({ titleRef }) {
+export function BrandWordmark({ titleRef, onNavigateTop }) {
   const characters = Array.from(siteContent.brand.name);
 
   return (
@@ -10,6 +10,7 @@ export function BrandWordmark({ titleRef }) {
         href="#top"
         className="brand-wordmark__link"
         aria-label={`${siteContent.brand.shortLabel} — Return to top`}
+        onClick={onNavigateTop}
       >
         <span className="sr-only">{siteContent.brand.shortLabel}</span>
         <span className="brand-wordmark__visual" aria-hidden="true">

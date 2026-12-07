@@ -1,28 +1,53 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { siteContent } from '../../data/siteContent';
 import './Navbar.css';
 
-export function Navbar({ navContainerRef, headerBackdropRef, navToggleRef }) {
-  const [menuOpen, setMenuOpen] = useState(false);
+export function Navbar({
+  navContainerRef,
+  headerBackdropRef,
+  navToggleRef,
+  menuOpen,
+  setMenuOpen,
+}) {
+  const firstLinkRef = useRef(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    if (menuOpen) {
+      wasOpenRef.current = true;
+      firstLinkRef.current?.focus();
 
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-      }
-    };
+      const handleKeyDown = (event) => {
+        if (event.key === 'Escape') {
+          setMenuOpen(false);
+        }
+      };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
+      const handleResize = () => {
+        if (window.innerWidth >= 768) {
+          setMenuOpen(false);
+        }
+      };
 
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [menuOpen]);
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+      window.addEventListener('resize', handleResize);
+
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        window.removeEventListener('keydown', handleKeyDown);
+        window.removeEventListener('resize', handleResize);
+      };
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      navToggleRef.current?.focus();
+    }
+
+    return undefined;
+  }, [menuOpen, navToggleRef, setMenuOpen]);
 
   const handleClose = () => setMenuOpen(false);
 
@@ -70,6 +95,7 @@ export function Navbar({ navContainerRef, headerBackdropRef, navToggleRef }) {
             {siteContent.navigation.map((item, idx) => (
               <li key={item.href}>
                 <a
+                  ref={idx === 0 ? firstLinkRef : undefined}
                   href={item.href}
                   className="mobile-drawer__link"
                   onClick={handleClose}

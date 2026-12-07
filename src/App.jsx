@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { BrandWordmark } from './components/ui/BrandWordmark';
@@ -10,6 +10,8 @@ import { useHeroChoreography } from './hooks/useHeroChoreography';
 import { useSectionReveals } from './hooks/useSectionReveals';
 
 export function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const rootRef = useRef(null);
   const heroRef = useRef(null);
   const titleRef = useRef(null);
@@ -34,12 +36,17 @@ export function App() {
         Skip to content
       </a>
 
-      <BrandWordmark titleRef={titleRef} />
+      <BrandWordmark
+        titleRef={titleRef}
+        onNavigateTop={() => setMenuOpen(false)}
+      />
 
       <Navbar
         navContainerRef={navContainerRef}
         headerBackdropRef={headerBackdropRef}
         navToggleRef={navToggleRef}
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
       />
 
       <main id="main-content">

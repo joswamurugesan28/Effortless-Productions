@@ -56,12 +56,15 @@
 .hero__content {
   position: relative;
   z-index: 10;
-  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  min-height: 100svh;
+  padding-top: calc(47svh + clamp(2.25rem, 4vw, 4rem));
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   text-align: center;
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
 .hero__tagline {
@@ -97,8 +100,9 @@
 
 @media (max-width: 767px) {
   .hero__content {
-    gap: 1.75rem;
-    padding-bottom: 2.25rem;
+    padding-top: calc(47svh + 2.25rem);
+    padding-bottom: 2rem;
+    gap: 1.5rem;
   }
 
   .hero__scroll-line {

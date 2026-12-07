@@ -8,6 +8,7 @@ html {
   background-color: var(--bg-void);
   color: var(--text-ivory);
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

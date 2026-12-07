@@ -38,8 +38,8 @@
 }
 
 .site-nav__item:focus-within {
-  opacity: 1;
-  pointer-events: auto;
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 .site-nav__link {
@@ -90,6 +90,11 @@
   color: var(--text-ivory);
   opacity: 0;
   pointer-events: none;
+}
+
+.site-nav__toggle:focus-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
 }
 
 .mobile-drawer {
