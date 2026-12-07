@@ -3,14 +3,15 @@ import { Eyebrow } from '../ui/Eyebrow';
 import { EditorialImage } from '../ui/EditorialImage';
 import './StudioSection.css';
 
-export function StudioSection() {
+export function StudioSection({ asPage = false }) {
   const { id, eyebrow, heading, description, philosophy, image } =
     siteContent.studio;
+  const HeadingTag = asPage ? 'h1' : 'h2';
 
   return (
     <section id={id} className="studio" aria-labelledby="studio-heading">
       <div className="container studio__grid">
-        <div className="studio__media" data-reveal="up">
+        <div className="studio__media" data-reveal="image">
           <EditorialImage
             src={image.src}
             alt={image.alt}
@@ -23,9 +24,9 @@ export function StudioSection() {
         <div className="studio__body">
           <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
 
-          <h2 id="studio-heading" className="studio__heading" data-reveal="up">
+          <HeadingTag id="studio-heading" className="studio__heading" data-reveal="up">
             {heading}
-          </h2>
+          </HeadingTag>
 
           <p className="studio__description" data-reveal="up">
             {description}
