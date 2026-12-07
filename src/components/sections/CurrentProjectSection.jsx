@@ -1,0 +1,91 @@
+import { Link } from 'react-router-dom';
+import { getAnnouncedProjects, siteContent } from '../../data/siteContent';
+import { Eyebrow } from '../ui/Eyebrow';
+import { HairlineRule } from '../ui/HairlineRule';
+import { EditorialImage } from '../ui/EditorialImage';
+import './CurrentProjectSection.css';
+
+export function CurrentProjectSection({ asPage = false }) {
+  const { id, eyebrow, exploreLabel } = siteContent.projectsSection;
+  const projects = getAnnouncedProjects();
+
+  if (projects.length === 0) return null;
+
+  const HeadingTag = asPage ? 'h1' : 'h2';
+
+  return (
+    <section
+      id={id}
+      className="current-project"
+      aria-labelledby="current-project-heading"
+    >
+      <div className="container">
+        {projects.map((project, index) => (
+          <article
+            key={project.slug}
+            className="current-project__entry"
+            style={index > 0 ? { marginTop: 'var(--section-space)' } : undefined}
+          >
+            <div className="current-project__header">
+              <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
+              <HairlineRule data-reveal="rule" />
+              <div className="current-project__title-row" data-reveal="up">
+                <HeadingTag
+                  id={index === 0 ? 'current-project-heading' : undefined}
+                  className="current-project__title"
+                >
+                  {project.title}
+                </HeadingTag>
+
+                <span className="current-project__label">
+                  <span
+                    className="current-project__label-dot"
+                    aria-hidden="true"
+                  />
+                  {project.label}
+                </span>
+              </div>
+            </div>
+
+            <Link
+              to={`/games/${project.slug}`}
+              className="current-project__artwork-link"
+              aria-label={`${exploreLabel}: ${project.title}`}
+              data-reveal="image"
+            >
+              <EditorialImage
+                src={project.image.src}
+                alt={project.image.alt}
+                width={project.image.width}
+                height={project.image.height}
+                aspectRatio="1672 / 941"
+                interactive
+              />
+            </Link>
+
+            <div className="current-project__footer" data-reveal="up">
+              <p className="current-project__description">
+                {project.shortDescription}
+              </p>
+
+              <div className="current-project__action">
+                <Link
+                  to={`/games/${project.slug}`}
+                  className="current-project__explore"
+                >
+                  <span>{exploreLabel}</span>
+                  <span
+                    className="current-project__explore-arrow"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

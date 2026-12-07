@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { SelectedWorkSection } from '../components/sections/SelectedWorkSection';
+import { CurrentProjectSection } from '../components/sections/CurrentProjectSection';
 import { usePageTransition } from '../animations/transitionAnimations';
 
 export function Games() {
@@ -8,7 +8,7 @@ export function Games() {
 
   return (
     <div ref={pageRef} style={{ paddingTop: 'var(--nav-height)' }}>
-      <SelectedWorkSection asPage />
+      <CurrentProjectSection asPage />
     </div>
   );
 }
