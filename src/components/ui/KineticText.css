@@ -1,0 +1,22 @@
+.kinetic-text__visual {
+  display: inline;
+}
+
+.kinetic-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.kinetic-word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

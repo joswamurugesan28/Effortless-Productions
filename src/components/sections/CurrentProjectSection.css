@@ -21,11 +21,12 @@
 }
 
 .current-project__title {
-  font-family: var(--font-display);
-  font-size: clamp(3.15rem, 7.4vw, 6.5rem);
-  font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.025em;
+  font-family: var(--font-project);
+  font-size: clamp(3.35rem, 8.2vw, 7.25rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--text-ivory);
 }
 

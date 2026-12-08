@@ -186,6 +186,10 @@
 
 .discipline-row--horizon .discipline-row__title {
   grid-column: 5 / 11;
+  font-family: var(--font-experimental);
+  font-size: clamp(1.9rem, 3.9vw, 3.7rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .discipline-row--horizon .discipline-row__axis {

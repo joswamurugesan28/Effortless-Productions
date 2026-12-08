@@ -22,11 +22,14 @@
   --border-subtle: rgba(189, 141, 81, 0.22);
   --border-hairline: rgba(189, 141, 81, 0.14);
 
-  /* Typography */
+  /* Cinematic multi-typeface editorial system */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-experimental: 'Syne', 'Manrope', sans-serif;
+  --font-project: 'Oswald', 'Manrope', sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
 
   /* Fluid spacing & layout */
   --gutter: clamp(1.25rem, 5vw, 4.75rem);
