@@ -1,0 +1,49 @@
+.ep-emblem-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ep-emblem-wrap--dark {
+  --emblem-ink: var(--text-ivory);
+  --emblem-accent: var(--accent-bronze);
+  --emblem-orbit: var(--border-strong);
+  --emblem-wordmark: var(--text-ivory);
+}
+
+.ep-emblem-wrap--light {
+  --emblem-ink: var(--bg-obsidian);
+  --emblem-accent: #8c5d26;
+  --emblem-orbit: rgba(23, 18, 14, 0.35);
+  --emblem-wordmark: var(--bg-obsidian);
+}
+
+.ep-emblem-svg {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.ep-emblem__wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.ep-emblem__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--emblem-wordmark);
+}
+
+.ep-emblem__sub {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--emblem-accent);
+}
