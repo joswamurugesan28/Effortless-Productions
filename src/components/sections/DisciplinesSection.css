@@ -10,7 +10,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1.5rem;
   align-items: end;
-  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  margin-bottom: clamp(2.75rem, 5.5vw, 4.75rem);
 }
 
 .disciplines__heading-wrap {
@@ -22,10 +22,10 @@
 
 .disciplines__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.85rem);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
   color: var(--text-ivory);
 }
 
@@ -33,8 +33,8 @@
   grid-column: 9 / 13;
   justify-self: end;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -53,10 +53,11 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 1rem 1.5rem;
   align-items: baseline;
-  padding-block: clamp(1.75rem, 3.6vw, 2.85rem);
+  padding-block: clamp(2rem, 4vw, 3.35rem);
   border-top: 1px solid var(--border-umber);
   transition: opacity 0.45s var(--ease-cinematic),
-    border-color 0.45s var(--ease-cinematic);
+    border-color 0.45s var(--ease-cinematic),
+    background-color 0.45s var(--ease-cinematic);
 }
 
 .discipline-row:last-child {
@@ -64,23 +65,23 @@
 }
 
 .disciplines__list:hover .discipline-row:not(:hover) {
-  opacity: 0.52;
+  opacity: 0.48;
 }
 
 .discipline-row__index {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
   color: var(--accent-bronze);
   transition: color 0.4s var(--ease-cinematic);
 }
 
 .discipline-row__title {
   font-family: var(--font-display);
-  font-size: clamp(2.05rem, 4.4vw, 4.1rem);
+  font-size: clamp(2.15rem, 4.6vw, 4.4rem);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
   color: var(--text-ivory);
   transition: transform 0.55s var(--ease-cinematic),
     color 0.4s var(--ease-cinematic);
@@ -88,7 +89,7 @@
 
 .discipline-row__axis {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-stone);
@@ -96,7 +97,7 @@
   text-align: right;
 }
 
-/* Distinct visual treatment per discipline */
+/* 01. Monument: Left-anchored architectural scale */
 .discipline-row--monument .discipline-row__index {
   grid-column: 1 / 2;
 }
@@ -109,20 +110,25 @@
   grid-column: 9 / 13;
 }
 
+/* 02. Offset: Asymmetric editorial indent with vertical bronze spine */
 .discipline-row--offset {
-  padding-left: clamp(0rem, 4vw, 3.5rem);
+  padding-left: clamp(0rem, 4.5vw, 4rem);
 }
 
 .discipline-row--offset::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 22%;
-  bottom: 22%;
+  top: 20%;
+  bottom: 20%;
   width: 1px;
   background-color: var(--accent-bronze);
   transform: scaleY(0.45);
   transition: transform 0.5s var(--ease-cinematic);
+}
+
+.discipline-row--offset:hover {
+  background-color: rgba(189, 141, 81, 0.03);
 }
 
 .discipline-row--offset:hover::before {
@@ -142,9 +148,11 @@
   grid-column: 10 / 13;
 }
 
+/* 03. Framed: Warm recessed gallery plate */
 .discipline-row--framed {
   background-color: var(--bg-surface);
-  padding-inline: clamp(1rem, 2.5vw, 2rem);
+  padding-inline: clamp(1.15rem, 2.75vw, 2.25rem);
+  border-color: var(--border-strong);
 }
 
 .discipline-row--framed .discipline-row__index {
@@ -153,19 +161,21 @@
 
 .discipline-row--framed .discipline-row__title {
   grid-column: 4 / 10;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.025em;
+  font-size: clamp(2rem, 4.1vw, 3.85rem);
 }
 
 .discipline-row--framed .discipline-row__axis {
   grid-column: 10 / 13;
 }
 
+/* 04. Horizon: Surreal span with extending bronze line & right-anchored composition */
 .discipline-row--horizon .discipline-row__index {
   grid-column: 1 / 2;
 }
 
 .discipline-row--horizon .discipline-row__rule {
-  grid-column: 2 / 4;
+  grid-column: 2 / 5;
   align-self: center;
   height: 1px;
   background-color: var(--border-strong);
@@ -175,11 +185,11 @@
 }
 
 .discipline-row--horizon .discipline-row__title {
-  grid-column: 4 / 10;
+  grid-column: 5 / 11;
 }
 
 .discipline-row--horizon .discipline-row__axis {
-  grid-column: 10 / 13;
+  grid-column: 11 / 13;
 }
 
 .discipline-row:hover .discipline-row__index,
@@ -195,7 +205,7 @@
 
 .discipline-row--horizon:hover .discipline-row__rule {
   background-color: var(--accent-gold);
-  transform: scaleX(1.12);
+  transform: scaleX(1.08);
 }
 
 @media (max-width: 1023px) {
@@ -244,7 +254,7 @@
   .discipline-row {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0.65rem 1rem;
-    padding-block: 1.5rem;
+    padding-block: 1.65rem;
   }
 
   .discipline-row--offset {
@@ -261,7 +271,7 @@
 
   .discipline-row__title {
     grid-column: 2 / 3 !important;
-    font-size: clamp(1.75rem, 7.5vw, 2.35rem);
+    font-size: clamp(1.8rem, 7.5vw, 2.4rem);
   }
 
   .discipline-row__axis {

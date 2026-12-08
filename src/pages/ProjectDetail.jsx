@@ -108,6 +108,7 @@ export function ProjectDetail() {
             width={project.image.width}
             height={project.image.height}
             aspectRatio="1672 / 941"
+            variant="monolith"
             loading="eager"
           />
         </figure>

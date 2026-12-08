@@ -34,6 +34,7 @@ export function CurrentProjectSection({ asPage = false }) {
                 <HeadingTag
                   id={index === 0 ? 'current-project-heading' : undefined}
                   className="current-project__title"
+                  data-reveal="clip"
                 >
                   {project.title}
                 </HeadingTag>
@@ -48,21 +49,23 @@ export function CurrentProjectSection({ asPage = false }) {
               </div>
             </div>
 
-            <Link
-              to={`/games/${project.slug}`}
-              className="current-project__artwork-link"
-              aria-label={`${exploreLabel}: ${project.title}`}
-              data-reveal="image"
-            >
-              <EditorialImage
-                src={project.image.src}
-                alt={project.image.alt}
-                width={project.image.width}
-                height={project.image.height}
-                aspectRatio="1672 / 941"
-                interactive
-              />
-            </Link>
+            <div className="current-project__stage" data-reveal="image">
+              <Link
+                to={`/games/${project.slug}`}
+                className="current-project__artwork-link"
+                aria-label={`${exploreLabel}: ${project.title}`}
+              >
+                <EditorialImage
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  aspectRatio="1672 / 941"
+                  variant="monolith"
+                  interactive
+                />
+              </Link>
+            </div>
 
             <div className="current-project__footer" data-reveal="up">
               <p className="current-project__description">
