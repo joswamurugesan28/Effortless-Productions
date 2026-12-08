@@ -49,15 +49,14 @@ export function Games() {
         <div className="container">
           <div
             className="games-archive__filters"
-            role="tablist"
+            role="group"
             aria-label="Filter projects by status"
           >
             {archiveCategories.map((category) => (
               <button
                 key={category}
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === category}
+                aria-pressed={selectedCategory === category}
                 className={`games-archive__filter ${
                   selectedCategory === category
                     ? 'games-archive__filter--active'
