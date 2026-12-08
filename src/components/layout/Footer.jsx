@@ -31,6 +31,7 @@ export function Footer() {
               <a
                 key={item.label}
                 href={item.to}
+                data-magnetic
                 className="site-footer__nav-link"
                 onClick={(event) =>
                   handleSectionNavigation({
@@ -78,6 +79,7 @@ export function Footer() {
 
             <a
               href="#top"
+              data-magnetic
               className="editorial-link"
               onClick={handleBackToTop}
             >

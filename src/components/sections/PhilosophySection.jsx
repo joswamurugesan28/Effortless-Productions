@@ -2,6 +2,7 @@ import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { HairlineRule } from '../ui/HairlineRule';
 import { EpEmblem } from '../ui/EpEmblem';
+import { KineticText } from '../ui/KineticText';
 import './PhilosophySection.css';
 
 export function PhilosophySection() {
@@ -21,13 +22,13 @@ export function PhilosophySection() {
       <div className="container philosophy__inner">
         <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
 
-        <h2
+        <KineticText
+          as="h2"
           id="philosophy-statement"
+          text={statement}
+          mode="words"
           className="philosophy__statement"
-          data-reveal="clip"
-        >
-          {statement}
-        </h2>
+        />
 
         <HairlineRule data-reveal="rule" />
 

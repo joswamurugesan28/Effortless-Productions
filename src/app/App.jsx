@@ -5,8 +5,10 @@ import { Navbar } from '../components/navigation/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { RouteCurtain } from '../components/layout/RouteCurtain';
 import { BrandWordmark } from '../components/ui/BrandWordmark';
+import { CustomCursor } from '../components/ui/CustomCursor';
 import { useHeroAnimation } from '../animations/heroAnimation';
 import { useScrollAnimations } from '../animations/scrollAnimations';
+import { useMagneticElements } from '../animations/interactiveAnimations';
 import {
   RouteTransitionContext,
   playCurtainEnter,
@@ -73,6 +75,7 @@ export function App() {
   });
 
   useScrollAnimations(rootRef, location.pathname);
+  useMagneticElements(rootRef, location.pathname);
 
   useEffect(() => {
     let timer = null;
@@ -115,6 +118,7 @@ export function App() {
         </a>
 
         <RouteCurtain curtainRef={curtainRef} />
+        <CustomCursor />
 
         <BrandWordmark
           titleRef={titleRef}

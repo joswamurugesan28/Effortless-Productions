@@ -2,6 +2,7 @@ import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { EditorialImage } from '../ui/EditorialImage';
 import { EpEmblem } from '../ui/EpEmblem';
+import { KineticText } from '../ui/KineticText';
 import './StudioSection.css';
 
 export function StudioSection({ asPage = false }) {
@@ -12,7 +13,7 @@ export function StudioSection({ asPage = false }) {
   return (
     <section id={id} className="studio" aria-labelledby="studio-heading">
       <div className="container studio__grid">
-        <div className="studio__media" data-reveal="image">
+        <div className="studio__media" data-reveal="image" data-parallax-media>
           <EditorialImage
             src={image.src}
             alt={image.alt}
@@ -33,13 +34,13 @@ export function StudioSection({ asPage = false }) {
             <EpEmblem variant="monogram" size={34} animated />
           </div>
 
-          <HeadingTag
+          <KineticText
+            as={HeadingTag}
             id="studio-heading"
+            text={heading}
+            mode="words"
             className="studio__heading"
-            data-reveal="clip"
-          >
-            {heading}
-          </HeadingTag>
+          />
 
           <hr className="studio__divider" data-reveal="rule" />
 

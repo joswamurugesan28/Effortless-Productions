@@ -36,7 +36,7 @@ export function NotFound() {
             The route you followed lies beyond the mapped studio threshold. Return
             to the opening corridor to continue exploring Effortless Productions.
           </p>
-          <TransitionLink to="/" className="not-found__cta">
+          <TransitionLink to="/" className="not-found__cta" data-magnetic>
             <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
             <span>Return to Home</span>
           </TransitionLink>

@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { EditorialImage } from '../ui/EditorialImage';
+import { KineticText } from '../ui/KineticText';
 import { TransitionLink } from '../ui/TransitionLink';
 import './TeamSection.css';
 
@@ -20,9 +21,13 @@ export function TeamSection({ asPage = false }) {
         <div className="team__header">
           <div className="team__heading-wrap">
             <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
-            <HeadingTag id="team-heading" className="team__heading" data-reveal="clip">
-              {heading}
-            </HeadingTag>
+            <KineticText
+              as={HeadingTag}
+              id="team-heading"
+              text={heading}
+              mode="words"
+              className="team__heading"
+            />
           </div>
           {intro && (
             <p className="team__intro" data-reveal="up">
@@ -43,7 +48,7 @@ export function TeamSection({ asPage = false }) {
                 </div>
 
                 {member.image && (
-                  <div data-reveal="image">
+                  <div data-reveal="image" data-parallax-media>
                     <EditorialImage
                       src={member.image.src}
                       alt={member.image.alt}
@@ -57,7 +62,7 @@ export function TeamSection({ asPage = false }) {
                   </div>
                 )}
 
-                <div className="founder-card__body" data-reveal="up">
+                <div className="founder-card__body" data-team-stagger>
                   <h3 className="founder-card__name">{member.name}</h3>
                   <p className="founder-card__role">{member.role}</p>
                   <p className="founder-card__bio">{member.bio}</p>
@@ -95,12 +100,16 @@ export function TeamSection({ asPage = false }) {
               </p>
 
               {contactHref.startsWith('#') ? (
-                <a href={contactHref} className="editorial-link">
+                <a href={contactHref} className="editorial-link" data-magnetic>
                   <span>{recruitment.ctaLabel}</span>
                   <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               ) : (
-                <TransitionLink to={contactHref} className="editorial-link">
+                <TransitionLink
+                  to={contactHref}
+                  className="editorial-link"
+                  data-magnetic
+                >
                   <span>{recruitment.ctaLabel}</span>
                   <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                 </TransitionLink>

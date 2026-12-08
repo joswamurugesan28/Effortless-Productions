@@ -3,6 +3,7 @@ import { getAnnouncedProjects, siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { HairlineRule } from '../ui/HairlineRule';
 import { EditorialImage } from '../ui/EditorialImage';
+import { KineticText } from '../ui/KineticText';
 import { TransitionLink } from '../ui/TransitionLink';
 import './CurrentProjectSection.css';
 
@@ -30,16 +31,16 @@ export function CurrentProjectSection({ asPage = false }) {
             <div className="current-project__header">
               <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
               <HairlineRule data-reveal="rule" />
-              <div className="current-project__title-row" data-reveal="up">
-                <HeadingTag
+              <div className="current-project__title-row">
+                <KineticText
+                  as={HeadingTag}
                   id={index === 0 ? 'current-project-heading' : undefined}
+                  text={project.title}
+                  mode="chars"
                   className="current-project__title"
-                  data-reveal="clip"
-                >
-                  {project.title}
-                </HeadingTag>
+                />
 
-                <span className="current-project__label">
+                <span className="current-project__label" data-reveal="up">
                   <span
                     className="current-project__label-dot"
                     aria-hidden="true"
@@ -49,11 +50,13 @@ export function CurrentProjectSection({ asPage = false }) {
               </div>
             </div>
 
-            <div className="current-project__stage" data-reveal="image">
+            <div className="current-project__stage" data-project-expand>
               <TransitionLink
                 to={`/games/${project.slug}`}
                 className="current-project__artwork-link"
                 aria-label={`${exploreLabel}: ${project.title}`}
+                data-cursor="project"
+                data-parallax-media
               >
                 <EditorialImage
                   src={project.image.src}
@@ -76,6 +79,7 @@ export function CurrentProjectSection({ asPage = false }) {
                 <TransitionLink
                   to={`/games/${project.slug}`}
                   className="current-project__explore"
+                  data-magnetic
                 >
                   <span>{exploreLabel}</span>
                   <ArrowRight

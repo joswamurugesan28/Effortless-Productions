@@ -90,6 +90,7 @@ export function Navbar({
               <div key={item.label} className="site-nav__item">
                 <a
                   href={item.to}
+                  data-magnetic
                   className={`site-nav__link ${
                     isNavActive(item) ? 'site-nav__link--active' : ''
                   }`.trim()}

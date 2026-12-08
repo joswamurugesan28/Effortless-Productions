@@ -1,0 +1,66 @@
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 98;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(189, 141, 81, 0.55);
+  background-color: transparent;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.35s var(--ease-cinematic),
+    height 0.35s var(--ease-cinematic),
+    margin 0.35s var(--ease-cinematic),
+    border-color 0.35s var(--ease-cinematic),
+    background-color 0.35s var(--ease-cinematic),
+    opacity 0.25s ease;
+}
+
+.custom-cursor--visible {
+  opacity: 1;
+}
+
+.custom-cursor--link {
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  margin-top: -21px;
+  border-color: var(--accent-gold);
+  background-color: rgba(189, 141, 81, 0.08);
+}
+
+.custom-cursor--project {
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  margin-top: -36px;
+  border-color: var(--accent-gold);
+  background-color: rgba(12, 9, 7, 0.72);
+}
+
+.custom-cursor__label {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.custom-cursor--project .custom-cursor__label {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .custom-cursor {
+    display: none;
+  }
+}
