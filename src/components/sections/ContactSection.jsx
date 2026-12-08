@@ -29,7 +29,7 @@ export function ContactSection({ asPage = false }) {
           <HeadingTag
             id="contact-heading"
             className="contact__heading"
-            data-reveal="up"
+            data-reveal="clip"
           >
             {heading}
           </HeadingTag>

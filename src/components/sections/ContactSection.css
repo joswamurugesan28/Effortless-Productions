@@ -22,10 +22,10 @@
 
 .contact__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 4.2vw, 3.65rem);
+  font-size: clamp(2.35rem, 4.6vw, 4.1rem);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
   color: var(--text-ivory);
 }
 

@@ -19,7 +19,7 @@ export function TeamSection({ asPage = false }) {
         <div className="team__header">
           <div className="team__heading-wrap">
             <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
-            <HeadingTag id="team-heading" className="team__heading" data-reveal="up">
+            <HeadingTag id="team-heading" className="team__heading" data-reveal="clip">
               {heading}
             </HeadingTag>
           </div>
@@ -50,6 +50,7 @@ export function TeamSection({ asPage = false }) {
                       height={member.image.height}
                       aspectRatio="4 / 5"
                       objectPosition={member.image.objectPosition || '50% 20%'}
+                      variant="mat"
                       monochrome
                     />
                   </div>

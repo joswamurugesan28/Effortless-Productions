@@ -21,7 +21,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__identity">
-            <EpEmblem variant="lockup" size={40} animated />
+            <EpEmblem variant="lockup" size={44} animated />
           </div>
 
           <nav className="site-footer__nav" aria-label="Footer navigation">
