@@ -6,6 +6,8 @@ export function EditorialImage({
   width,
   height,
   aspectRatio,
+  objectPosition = 'center center',
+  monochrome = false,
   interactive = false,
   className = '',
   imgClassName = '',
@@ -15,7 +17,7 @@ export function EditorialImage({
     <div
       className={`editorial-frame ${
         interactive ? 'editorial-frame--interactive' : ''
-      } ${className}`.trim()}
+      } ${monochrome ? 'editorial-frame--monochrome' : ''} ${className}`.trim()}
       style={aspectRatio ? { aspectRatio } : undefined}
     >
       <img
@@ -25,6 +27,7 @@ export function EditorialImage({
         height={height}
         loading={loading}
         decoding="async"
+        style={{ objectPosition }}
         className={`editorial-frame__img ${imgClassName}`.trim()}
       />
     </div>

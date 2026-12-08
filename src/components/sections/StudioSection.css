@@ -13,6 +13,21 @@
 
 .studio__media {
   grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.studio__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .studio__body {
@@ -20,44 +35,50 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.35rem;
+  gap: 1.5rem;
+}
+
+.studio__top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .studio__heading {
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 3.6vw, 3.35rem);
+  font-size: clamp(2.05rem, 3.8vw, 3.55rem);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.015em;
   color: var(--text-ivory);
-  max-width: 19ch;
+  max-width: 18ch;
 }
 
 .studio__description {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.7;
+  font-size: clamp(1rem, 1.18vw, 1.15rem);
+  line-height: 1.72;
   color: var(--text-stone);
   max-width: 52ch;
 }
 
-.studio__philosophy {
-  margin-top: 0.75rem;
-  padding-left: 1.35rem;
-  padding-block: 0.25rem;
-  border-left: 1px solid var(--accent-bronze);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1.35rem, 2.05vw, 1.8rem);
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--text-ivory);
-  max-width: 34ch;
+.studio__origin {
+  width: 100%;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-umber);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+  max-width: 56ch;
 }
 
 @media (max-width: 1023px) {
   .studio__grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 2.5rem clamp(1.75rem, 4vw, 2.75rem);
     align-items: center;
   }
@@ -68,7 +89,7 @@
 
   .studio__body {
     grid-column: 6 / 13;
-    gap: 1.15rem;
+    gap: 1.25rem;
   }
 }
 
@@ -89,10 +110,6 @@
   }
 
   .studio__body {
-    gap: 1.15rem;
-  }
-
-  .studio__philosophy {
-    margin-top: 0.5rem;
+    gap: 1.2rem;
   }
 }

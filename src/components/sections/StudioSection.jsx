@@ -1,10 +1,11 @@
 import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { EditorialImage } from '../ui/EditorialImage';
+import { EpEmblem } from '../ui/EpEmblem';
 import './StudioSection.css';
 
 export function StudioSection({ asPage = false }) {
-  const { id, eyebrow, heading, description, philosophy, image } =
+  const { id, eyebrow, heading, description, originNote, image } =
     siteContent.studio;
   const HeadingTag = asPage ? 'h1' : 'h2';
 
@@ -19,10 +20,17 @@ export function StudioSection({ asPage = false }) {
             height={image.height}
             aspectRatio="1122 / 1402"
           />
+          <div className="studio__caption">
+            <span>{siteContent.brand.organization}</span>
+            <span>{siteContent.brand.location}</span>
+          </div>
         </div>
 
         <div className="studio__body">
-          <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
+          <div className="studio__top-bar" data-reveal="up">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <EpEmblem variant="monogram" size={34} animated />
+          </div>
 
           <HeadingTag id="studio-heading" className="studio__heading" data-reveal="up">
             {heading}
@@ -32,9 +40,9 @@ export function StudioSection({ asPage = false }) {
             {description}
           </p>
 
-          <blockquote className="studio__philosophy" data-reveal="up">
-            {philosophy}
-          </blockquote>
+          <p className="studio__origin" data-reveal="up">
+            {originNote}
+          </p>
         </div>
       </div>
     </section>

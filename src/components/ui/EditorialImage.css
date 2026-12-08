@@ -9,11 +9,28 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.9s var(--ease-cinematic);
+  transition: transform 0.9s var(--ease-cinematic),
+    filter 0.7s var(--ease-cinematic);
 }
 
 .editorial-frame--interactive:hover .editorial-frame__img {
   transform: scale(1.025);
+}
+
+.editorial-frame--monochrome .editorial-frame__img {
+  filter: grayscale(100%) sepia(14%) contrast(1.06) brightness(0.92);
+}
+
+.editorial-frame--monochrome::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 42%,
+    transparent 52%,
+    rgba(12, 9, 7, 0.58) 100%
+  );
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
