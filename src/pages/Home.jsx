@@ -6,7 +6,7 @@ import { HeroSection } from '../components/sections/HeroSection';
 import { CurrentProjectSection } from '../components/sections/CurrentProjectSection';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { EditorialImage } from '../components/ui/EditorialImage';
-import { EpEmblem } from '../components/ui/EpEmblem';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { HairlineRule } from '../components/ui/HairlineRule';
 import { KineticText } from '../components/ui/KineticText';
 import { TransitionLink } from '../components/ui/TransitionLink';
@@ -79,7 +79,7 @@ export function Home() {
         aria-labelledby="home-philosophy-heading"
       >
         <div className="home-philosophy__watermark" aria-hidden="true">
-          <EpEmblem variant="monogram" size={240} monochrome label="" />
+          <BrandLogo variant="watermark" height={170} decorative />
         </div>
 
         <div className="container home-philosophy__inner">

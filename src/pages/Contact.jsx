@@ -3,7 +3,7 @@ import { siteContent } from '../data/siteContent';
 import { usePageTransition } from '../animations/transitionAnimations';
 import { PageMeta } from '../components/ui/PageMeta';
 import { Eyebrow } from '../components/ui/Eyebrow';
-import { EpEmblem } from '../components/ui/EpEmblem';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { ContactSection } from '../components/sections/ContactSection';
 import './SubPageHeader.css';
 
@@ -29,9 +29,8 @@ export function Contact() {
           </div>
 
           <div className="page-hero__aside">
-            <EpEmblem
-              variant="monogram"
-              size={54}
+            <BrandLogo
+              height={42}
               animated
               triggerOnScroll={false}
             />

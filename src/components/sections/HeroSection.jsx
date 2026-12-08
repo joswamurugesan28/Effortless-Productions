@@ -1,5 +1,5 @@
 import { siteContent } from '../../data/siteContent';
-import { EpEmblem } from '../ui/EpEmblem';
+import { BrandLogo } from '../ui/BrandLogo';
 import './HeroSection.css';
 
 export function HeroSection({ heroRef }) {
@@ -13,6 +13,9 @@ export function HeroSection({ heroRef }) {
       aria-label="Effortless Productions opening"
     >
       <div className="hero__veil" aria-hidden="true" />
+      <div className="hero__opening-mark" aria-hidden="true">
+        <BrandLogo height={48} decorative />
+      </div>
 
       <div className="hero__media">
         <img
@@ -32,7 +35,7 @@ export function HeroSection({ heroRef }) {
         <p className="hero__tagline">{siteContent.brand.heroTagline}</p>
 
         <a href={`#${siteContent.studio.id}`} className="hero__scroll">
-          <EpEmblem variant="emblem" size={22} className="hero__emblem" />
+          <BrandLogo height={24} className="hero__emblem" decorative />
           <span>{scrollCue}</span>
           <span className="hero__scroll-line" aria-hidden="true" />
         </a>

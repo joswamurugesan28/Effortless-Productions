@@ -16,20 +16,27 @@ export function computeWordmarkMetrics(titleEl, navContainerEl) {
   const currentFontPx = parseFloat(computedTitleStyle.fontSize) || 48;
 
   const headerHeight = vw < 768 ? 64 : 76;
-  const targetFontPx = vw < 768 ? 12.5 : vw < 1024 ? 13.5 : 17.5;
+  const targetFontPx = vw < 768 ? 11.2 : vw < 1024 ? 13 : 17;
   const navScale = Math.min(1, targetFontPx / currentFontPx);
 
   let navLeft = 20;
+  let logoOffset = 0;
+
   if (navContainerEl) {
     const containerRect = navContainerEl.getBoundingClientRect();
     const containerPaddingLeft =
       parseFloat(window.getComputedStyle(navContainerEl).paddingLeft) || 0;
     navLeft = containerRect.left + containerPaddingLeft;
+
+    const headerLogo = navContainerEl.querySelector('.site-header__logo');
+    if (headerLogo && headerLogo.offsetWidth > 0) {
+      logoOffset = headerLogo.offsetWidth + (vw < 768 ? 8 : 12);
+    }
   }
 
   const heroX = Math.max(12, Math.round((vw - width) / 2));
   const heroY = Math.round(vh * 0.47 - height * 0.5);
-  const navX = Math.round(navLeft);
+  const navX = Math.round(navLeft + logoOffset);
   const navY = Math.round((headerHeight - height * navScale) / 2);
 
   return {
@@ -62,13 +69,17 @@ export function useHeroAnimation({
     if (!rootEl || !titleEl) return undefined;
 
     const navItems = rootEl.querySelectorAll('.site-nav__item');
+    const headerLogoEl = navContainerEl?.querySelector('.site-header__logo');
 
-    // Non-home routes: dock wordmark immediately in top-left and reveal navigation
+    // Non-home routes: dock logo + wordmark immediately in top-left and reveal navigation
     if (!isHome) {
       const ctx = gsap.context(() => {
         const chars = titleEl.querySelectorAll('.brand-wordmark__char');
         gsap.set(chars, { opacity: 1, y: 0 });
         gsap.set(navItems, { opacity: 1, y: 0, pointerEvents: 'auto' });
+        if (headerLogoEl) {
+          gsap.set(headerLogoEl, { opacity: 1, x: 0, pointerEvents: 'auto' });
+        }
         if (toggleEl) gsap.set(toggleEl, { opacity: 1, pointerEvents: 'auto' });
         if (backdropEl) gsap.set(backdropEl, { opacity: 1 });
 
@@ -108,9 +119,11 @@ export function useHeroAnimation({
 
     mm.add('(prefers-reduced-motion: reduce)', () => {
       const veilEl = heroEl.querySelector('.hero__veil');
+      const openingMarkEl = heroEl.querySelector('.hero__opening-mark');
       const chars = titleEl.querySelectorAll('.brand-wordmark__char');
 
       if (veilEl) gsap.set(veilEl, { autoAlpha: 0 });
+      if (openingMarkEl) gsap.set(openingMarkEl, { autoAlpha: 0 });
       gsap.set(chars, { opacity: 1, y: 0 });
       gsap.set(navItems, { opacity: 1, y: 0, pointerEvents: 'auto' });
       if (toggleEl) gsap.set(toggleEl, { opacity: 1, pointerEvents: 'auto' });
@@ -125,6 +138,12 @@ export function useHeroAnimation({
         });
         if (backdropEl) {
           gsap.set(backdropEl, { opacity: pastHero ? 1 : 0 });
+        }
+        if (headerLogoEl) {
+          gsap.set(headerLogoEl, {
+            opacity: pastHero ? 1 : 0,
+            pointerEvents: pastHero ? 'auto' : 'none',
+          });
         }
       };
 
@@ -144,6 +163,12 @@ export function useHeroAnimation({
           if (backdropEl) {
             gsap.set(backdropEl, { opacity: docked ? 1 : 0 });
           }
+          if (headerLogoEl) {
+            gsap.set(headerLogoEl, {
+              opacity: docked ? 1 : 0,
+              pointerEvents: docked ? 'auto' : 'none',
+            });
+          }
         },
         invalidateOnRefresh: true,
       });
@@ -152,6 +177,7 @@ export function useHeroAnimation({
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         const veilEl = heroEl.querySelector('.hero__veil');
+        const openingMarkEl = heroEl.querySelector('.hero__opening-mark');
         const imgEl = heroEl.querySelector('.hero__img');
         const contentEl = heroEl.querySelector('.hero__content');
         const taglineEl = heroEl.querySelector('.hero__tagline');
@@ -165,6 +191,7 @@ export function useHeroAnimation({
 
         if (startedScrolled) {
           if (veilEl) gsap.set(veilEl, { autoAlpha: 0 });
+          if (openingMarkEl) gsap.set(openingMarkEl, { autoAlpha: 0 });
           gsap.set(chars, { opacity: 1, y: 0 });
           if (imgEl) gsap.set(imgEl, { scale: 1, opacity: 1 });
           if (taglineEl) gsap.set(taglineEl, { opacity: 1, y: 0 });
@@ -172,6 +199,7 @@ export function useHeroAnimation({
           hasPlayedIntroRef.current = true;
         } else {
           if (veilEl) gsap.set(veilEl, { autoAlpha: 1 });
+          if (openingMarkEl) gsap.set(openingMarkEl, { autoAlpha: 0, scale: 0.94 });
           gsap.set(chars, { opacity: 0, y: 14 });
           if (imgEl) gsap.set(imgEl, { scale: 1.05, opacity: 0.72 });
           if (taglineEl) gsap.set(taglineEl, { opacity: 0, y: 12 });
@@ -184,16 +212,33 @@ export function useHeroAnimation({
             },
           });
 
+          if (openingMarkEl) {
+            introTl.to(
+              openingMarkEl,
+              {
+                autoAlpha: 0.85,
+                scale: 1,
+                duration: 0.55,
+                ease: 'power2.out',
+              },
+              0
+            );
+          }
+
           introTl
-            .to(chars, {
-              opacity: 1,
-              y: 0,
-              duration: 0.5,
-              stagger: 0.025,
-              clearProps: 'transform',
-            })
             .to(
-              veilEl,
+              chars,
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.025,
+                clearProps: 'transform',
+              },
+              0.08
+            )
+            .to(
+              [veilEl, openingMarkEl].filter(Boolean),
               {
                 autoAlpha: 0,
                 duration: 0.9,
@@ -258,6 +303,9 @@ export function useHeroAnimation({
               navItems.forEach((item) => {
                 item.style.pointerEvents = pointerValue;
               });
+              if (headerLogoEl) {
+                headerLogoEl.style.pointerEvents = pointerValue;
+              }
               if (toggleEl) {
                 toggleEl.style.pointerEvents = pointerValue;
               }
@@ -311,6 +359,15 @@ export function useHeroAnimation({
             backdropEl,
             { opacity: 0 },
             { opacity: 1, ease: 'none', duration: 0.4 },
+            0.45
+          );
+        }
+
+        if (headerLogoEl) {
+          scrollTl.fromTo(
+            headerLogoEl,
+            { opacity: 0, x: -6 },
+            { opacity: 1, x: 0, ease: 'none', duration: 0.4 },
             0.45
           );
         }

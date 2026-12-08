@@ -1,7 +1,7 @@
 import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { HairlineRule } from '../ui/HairlineRule';
-import { EpEmblem } from '../ui/EpEmblem';
+import { BrandLogo } from '../ui/BrandLogo';
 import { KineticText } from '../ui/KineticText';
 import './PhilosophySection.css';
 
@@ -17,7 +17,7 @@ export function PhilosophySection() {
       aria-labelledby="philosophy-statement"
     >
       <div className="philosophy__watermark" aria-hidden="true">
-        <EpEmblem variant="monogram" size={260} monochrome label="" />
+        <BrandLogo variant="watermark" height={180} decorative />
       </div>
 
       <div className="container philosophy__inner">

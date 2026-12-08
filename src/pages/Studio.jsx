@@ -4,7 +4,7 @@ import { siteContent } from '../data/siteContent';
 import { usePageTransition } from '../animations/transitionAnimations';
 import { PageMeta } from '../components/ui/PageMeta';
 import { Eyebrow } from '../components/ui/Eyebrow';
-import { EpEmblem } from '../components/ui/EpEmblem';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { KineticText } from '../components/ui/KineticText';
 import { TransitionLink } from '../components/ui/TransitionLink';
 import { StudioSection } from '../components/sections/StudioSection';
@@ -39,9 +39,8 @@ export function Studio() {
           </div>
 
           <div className="page-hero__aside">
-            <EpEmblem
-              variant="monogram"
-              size={60}
+            <BrandLogo
+              height={46}
               animated
               triggerOnScroll={false}
             />

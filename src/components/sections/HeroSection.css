@@ -53,6 +53,15 @@
   pointer-events: none;
 }
 
+.hero__opening-mark {
+  position: fixed;
+  left: 50%;
+  top: calc(47svh - clamp(4.25rem, 8vw, 6.25rem));
+  transform: translateX(-50%);
+  z-index: 65;
+  pointer-events: none;
+}
+
 .hero__content {
   position: relative;
   z-index: 10;
@@ -120,7 +129,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__veil {
+  .hero__veil,
+  .hero__opening-mark {
     display: none;
   }
 

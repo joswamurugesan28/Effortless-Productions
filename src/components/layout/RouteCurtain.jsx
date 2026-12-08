@@ -1,4 +1,4 @@
-import { EpEmblem } from '../ui/EpEmblem';
+import { BrandLogo } from '../ui/BrandLogo';
 import './RouteCurtain.css';
 
 export function RouteCurtain({ curtainRef }) {
@@ -9,7 +9,7 @@ export function RouteCurtain({ curtainRef }) {
       aria-hidden="true"
     >
       <div className="route-curtain__emblem">
-        <EpEmblem variant="monogram" size={56} label="" />
+        <BrandLogo height={52} decorative />
       </div>
       <span className="route-curtain__label">Effortless Productions</span>
     </div>

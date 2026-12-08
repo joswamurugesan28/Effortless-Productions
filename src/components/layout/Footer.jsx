@@ -3,7 +3,7 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { getPublishedSocials, siteContent } from '../../data/siteContent';
 import { handleAppNavigation, isRouteActive } from '../../app/navigation';
 import { useRouteTransition } from '../../animations/transitionAnimations';
-import { EpEmblem } from '../ui/EpEmblem';
+import { BrandLogo } from '../ui/BrandLogo';
 import './Footer.css';
 
 export function Footer() {
@@ -29,7 +29,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__identity">
-            <EpEmblem variant="lockup" size={44} animated />
+            <BrandLogo variant="lockup" height={42} animated />
           </div>
 
           <nav className="site-footer__nav" aria-label="Footer navigation">

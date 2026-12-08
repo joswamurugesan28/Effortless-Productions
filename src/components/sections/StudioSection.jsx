@@ -1,7 +1,7 @@
 import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { EditorialImage } from '../ui/EditorialImage';
-import { EpEmblem } from '../ui/EpEmblem';
+import { BrandLogo } from '../ui/BrandLogo';
 import { KineticText } from '../ui/KineticText';
 import './StudioSection.css';
 
@@ -30,7 +30,7 @@ export function StudioSection({ asPage = false }) {
         <div className="studio__body">
           <div className="studio__top-bar" data-reveal="up">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <EpEmblem variant="monogram" size={34} animated />
+            <BrandLogo height={30} animated />
           </div>
 
           <KineticText

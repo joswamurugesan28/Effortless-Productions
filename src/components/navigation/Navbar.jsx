@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { siteContent } from '../../data/siteContent';
 import { handleAppNavigation, isRouteActive } from '../../app/navigation';
 import { useRouteTransition } from '../../animations/transitionAnimations';
+import { BrandLogo } from '../ui/BrandLogo';
 import './Navbar.css';
 
 export function Navbar({
@@ -80,6 +81,19 @@ export function Navbar({
           aria-hidden="true"
         />
         <div ref={navContainerRef} className="container site-header__inner">
+          <a
+            href={baseUrl}
+            className="site-header__logo"
+            aria-label={`${siteContent.brand.shortLabel} — Home`}
+            onClick={(event) => onNavClick(event, { to: '/' })}
+          >
+            <BrandLogo
+              height={28}
+              className="site-header__logo-wrap"
+              decorative
+            />
+          </a>
+
           <nav className="site-nav" aria-label="Primary navigation">
             {siteContent.navigation.map((item) => {
               const active = isRouteActive(location.pathname, item.to);
@@ -146,9 +160,12 @@ export function Navbar({
             })}
           </ul>
 
-          <p className="mobile-drawer__tagline">
-            {siteContent.brand.philosophyTag}
-          </p>
+          <div className="mobile-drawer__footer">
+            <p className="mobile-drawer__tagline">
+              {siteContent.brand.philosophyTag}
+            </p>
+            <BrandLogo height={26} />
+          </div>
         </div>
       )}
     </>

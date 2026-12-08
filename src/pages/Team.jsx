@@ -3,7 +3,7 @@ import { siteContent } from '../data/siteContent';
 import { usePageTransition } from '../animations/transitionAnimations';
 import { PageMeta } from '../components/ui/PageMeta';
 import { Eyebrow } from '../components/ui/Eyebrow';
-import { EpEmblem } from '../components/ui/EpEmblem';
+import { BrandLogo } from '../components/ui/BrandLogo';
 import { TeamSection } from '../components/sections/TeamSection';
 import './SubPageHeader.css';
 
@@ -29,9 +29,8 @@ export function Team() {
           </div>
 
           <div className="page-hero__aside">
-            <EpEmblem
-              variant="monogram"
-              size={58}
+            <BrandLogo
+              height={44}
               animated
               triggerOnScroll={false}
             />
