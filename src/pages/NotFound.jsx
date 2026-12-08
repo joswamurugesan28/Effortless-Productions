@@ -1,0 +1,47 @@
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { usePageTransition } from '../animations/transitionAnimations';
+import { EpEmblem } from '../components/ui/EpEmblem';
+import { Eyebrow } from '../components/ui/Eyebrow';
+import './NotFound.css';
+
+export function NotFound() {
+  const pageRef = useRef(null);
+  usePageTransition(pageRef, 'not-found');
+
+  return (
+    <section
+      ref={pageRef}
+      className="not-found"
+      aria-labelledby="not-found-title"
+    >
+      <div className="container not-found__inner">
+        <div className="not-found__visual">
+          <EpEmblem variant="monogram" size={64} animated triggerOnScroll={false} />
+          <span className="not-found__code" aria-hidden="true">
+            404
+          </span>
+          <span className="not-found__coords">
+            Unmapped Threshold · Effortless Productions
+          </span>
+        </div>
+
+        <div className="not-found__body">
+          <Eyebrow>Error 404 / Lost Architecture</Eyebrow>
+          <h1 id="not-found-title" className="not-found__title">
+            This world has not been shaped yet.
+          </h1>
+          <p className="not-found__copy">
+            The route you followed lies beyond the mapped studio threshold. Return
+            to the opening corridor to continue exploring Effortless Productions.
+          </p>
+          <Link to="/" className="not-found__cta">
+            <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
+            <span>Return to Home</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { getAnnouncedProjects, siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { HairlineRule } from '../ui/HairlineRule';
@@ -74,12 +75,12 @@ export function CurrentProjectSection({ asPage = false }) {
                   className="current-project__explore"
                 >
                   <span>{exploreLabel}</span>
-                  <span
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={1.5}
                     className="current-project__explore-arrow"
                     aria-hidden="true"
-                  >
-                    →
-                  </span>
+                  />
                 </Link>
               </div>
             </div>
