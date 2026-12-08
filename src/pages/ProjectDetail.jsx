@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import { useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { getAnnouncedProjects } from '../data/siteContent';
+import { PageMeta } from '../components/ui/PageMeta';
 import { EditorialImage } from '../components/ui/EditorialImage';
 import { HairlineRule } from '../components/ui/HairlineRule';
 import { TransitionLink } from '../components/ui/TransitionLink';
@@ -63,7 +64,25 @@ export function ProjectDetail() {
   const mediaList =
     Array.isArray(project.media) && project.media.length > 0
       ? project.media
-      : [{ ...project.image, caption: project.title }];
+      : project.image
+        ? [{ ...project.image, caption: project.title }]
+        : [];
+
+  const hasOverview = Boolean(project.shortDescription || project.overview);
+  const hasGenre = Boolean(project.genre);
+  const hasStory = Boolean(project.storyAndWorld);
+  const hasGameplay = Boolean(project.gameplay);
+  const hasMedia = mediaList.length > 0;
+  const hasCredits =
+    Array.isArray(project.credits) && project.credits.length > 0;
+  const hasExternalLinks =
+    Array.isArray(project.externalLinks) && project.externalLinks.length > 0;
+
+  let bandNumber = 0;
+  const nextIndex = () => {
+    bandNumber += 1;
+    return String(bandNumber).padStart(2, '0');
+  };
 
   return (
     <article
@@ -72,20 +91,26 @@ export function ProjectDetail() {
       style={themeVars}
       aria-labelledby="project-detail-title"
     >
+      <PageMeta
+        title={project.title}
+        description={project.overview || project.shortDescription}
+      />
+
       <div className="container">
-        {/* 1. Custom Cinematic Introduction */}
+        {/* Custom Cinematic Introduction */}
         <header className="project-detail__intro">
           <div className="project-detail__nav-row" data-project-intro>
             <TransitionLink
               to="/games"
               className="editorial-link project-detail__back"
+              data-magnetic
             >
               <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
-              <span>Games Archive</span>
+              <span>Games</span>
             </TransitionLink>
 
-            <TransitionLink to="/#games" className="editorial-link">
-              <span>Homepage Showcase</span>
+            <TransitionLink to="/" className="editorial-link" data-magnetic>
+              <span>Home</span>
             </TransitionLink>
           </div>
 
@@ -105,123 +130,135 @@ export function ProjectDetail() {
           </div>
         </header>
 
-        <figure className="project-detail__hero-media" data-project-intro>
-          <EditorialImage
-            src={project.image.src}
-            alt={project.image.alt}
-            width={project.image.width}
-            height={project.image.height}
-            aspectRatio="1672 / 941"
-            variant="monolith"
-            loading="eager"
-          />
-        </figure>
+        {project.image && (
+          <figure className="project-detail__hero-media" data-project-intro>
+            <EditorialImage
+              src={project.image.src}
+              alt={project.image.alt}
+              width={project.image.width}
+              height={project.image.height}
+              aspectRatio={`${project.image.width} / ${project.image.height}`}
+              variant="monolith"
+              loading="eager"
+            />
+          </figure>
+        )}
 
-        {/* Structured Project Presentation Sections */}
+        {/* Only render sections that have confirmed content */}
         <div className="project-detail__sections">
-          {/* 2. Project Overview */}
-          <section className="project-detail__band" aria-label="Project overview">
-            <h2 className="project-detail__band-label" data-reveal="up">
-              <span className="project-detail__band-index">01</span>
-              <span>Project Overview</span>
-            </h2>
-            <div className="project-detail__band-content" data-reveal="up">
-              <p className="project-detail__lead">{project.shortDescription}</p>
-              {project.overview && (
-                <p className="project-detail__copy">{project.overview}</p>
-              )}
-            </div>
-          </section>
-
-          {/* 3. Genre */}
-          <section className="project-detail__band" aria-label="Genre">
-            <h2 className="project-detail__band-label" data-reveal="up">
-              <span className="project-detail__band-index">02</span>
-              <span>Genre</span>
-            </h2>
-            <div className="project-detail__band-content" data-reveal="up">
-              {project.genre ? (
-                <p className="project-detail__copy">{project.genre}</p>
-              ) : (
-                <p className="project-detail__tba">To be announced</p>
-              )}
-            </div>
-          </section>
-
-          {/* 4. Story and World */}
-          <section className="project-detail__band" aria-label="Story and world">
-            <h2 className="project-detail__band-label" data-reveal="up">
-              <span className="project-detail__band-index">03</span>
-              <span>Story &amp; World</span>
-            </h2>
-            <div className="project-detail__band-content" data-reveal="up">
-              {project.storyAndWorld ? (
-                <p className="project-detail__copy">{project.storyAndWorld}</p>
-              ) : (
-                <p className="project-detail__tba">
-                  Story and world details will be shared in future announcements.
-                </p>
-              )}
-            </div>
-          </section>
-
-          {/* 5. Gameplay */}
-          <section className="project-detail__band" aria-label="Gameplay">
-            <h2 className="project-detail__band-label" data-reveal="up">
-              <span className="project-detail__band-index">04</span>
-              <span>Gameplay</span>
-            </h2>
-            <div className="project-detail__band-content" data-reveal="up">
-              {project.gameplay ? (
-                <p className="project-detail__copy">{project.gameplay}</p>
-              ) : (
-                <p className="project-detail__tba">
-                  Gameplay details will be revealed once formally announced.
-                </p>
-              )}
-            </div>
-          </section>
-
-          {/* 6. Screenshots and Media */}
-          <section
-            className="project-detail__band"
-            aria-label="Screenshots and media"
-          >
-            <h2 className="project-detail__band-label" data-reveal="up">
-              <span className="project-detail__band-index">05</span>
-              <span>Screenshots &amp; Media</span>
-            </h2>
-            <div className="project-detail__band-content">
-              <div className="project-detail__gallery">
-                {mediaList.map((item, idx) => (
-                  <figure
-                    key={`${project.slug}-media-${idx}`}
-                    className="project-detail__figure"
-                    data-reveal="image"
-                  >
-                    <EditorialImage
-                      src={item.src}
-                      alt={item.alt}
-                      width={item.width}
-                      height={item.height}
-                      aspectRatio={`${item.width} / ${item.height}`}
-                    />
-                    {item.caption && (
-                      <figcaption className="project-detail__caption">
-                        {item.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                ))}
+          {hasOverview && (
+            <section
+              className="project-detail__band"
+              aria-label="Project overview"
+            >
+              <h2 className="project-detail__band-label" data-reveal="up">
+                <span className="project-detail__band-index">
+                  {nextIndex()}
+                </span>
+                <span>Project Overview</span>
+              </h2>
+              <div className="project-detail__band-content" data-reveal="up">
+                {project.shortDescription && (
+                  <p className="project-detail__lead">
+                    {project.shortDescription}
+                  </p>
+                )}
+                {project.overview && (
+                  <p className="project-detail__copy">{project.overview}</p>
+                )}
               </div>
-            </div>
-          </section>
+            </section>
+          )}
 
-          {/* 7. Credits */}
-          {Array.isArray(project.credits) && project.credits.length > 0 && (
+          {hasGenre && (
+            <section className="project-detail__band" aria-label="Genre">
+              <h2 className="project-detail__band-label" data-reveal="up">
+                <span className="project-detail__band-index">
+                  {nextIndex()}
+                </span>
+                <span>Genre</span>
+              </h2>
+              <div className="project-detail__band-content" data-reveal="up">
+                <p className="project-detail__copy">{project.genre}</p>
+              </div>
+            </section>
+          )}
+
+          {hasStory && (
+            <section
+              className="project-detail__band"
+              aria-label="Story and world"
+            >
+              <h2 className="project-detail__band-label" data-reveal="up">
+                <span className="project-detail__band-index">
+                  {nextIndex()}
+                </span>
+                <span>Story &amp; World</span>
+              </h2>
+              <div className="project-detail__band-content" data-reveal="up">
+                <p className="project-detail__copy">{project.storyAndWorld}</p>
+              </div>
+            </section>
+          )}
+
+          {hasGameplay && (
+            <section className="project-detail__band" aria-label="Gameplay">
+              <h2 className="project-detail__band-label" data-reveal="up">
+                <span className="project-detail__band-index">
+                  {nextIndex()}
+                </span>
+                <span>Gameplay</span>
+              </h2>
+              <div className="project-detail__band-content" data-reveal="up">
+                <p className="project-detail__copy">{project.gameplay}</p>
+              </div>
+            </section>
+          )}
+
+          {hasMedia && (
+            <section
+              className="project-detail__band"
+              aria-label="Screenshots and media"
+            >
+              <h2 className="project-detail__band-label" data-reveal="up">
+                <span className="project-detail__band-index">
+                  {nextIndex()}
+                </span>
+                <span>Screenshots &amp; Media</span>
+              </h2>
+              <div className="project-detail__band-content">
+                <div className="project-detail__gallery">
+                  {mediaList.map((item, idx) => (
+                    <figure
+                      key={`${project.slug}-media-${idx}`}
+                      className="project-detail__figure"
+                      data-reveal="image"
+                    >
+                      <EditorialImage
+                        src={item.src}
+                        alt={item.alt}
+                        width={item.width}
+                        height={item.height}
+                        aspectRatio={`${item.width} / ${item.height}`}
+                      />
+                      {item.caption && (
+                        <figcaption className="project-detail__caption">
+                          {item.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {hasCredits && (
             <section className="project-detail__band" aria-label="Credits">
               <h2 className="project-detail__band-label" data-reveal="up">
-                <span className="project-detail__band-index">06</span>
+                <span className="project-detail__band-index">
+                  {nextIndex()}
+                </span>
                 <span>Credits</span>
               </h2>
               <div className="project-detail__band-content" data-reveal="up">
@@ -237,6 +274,41 @@ export function ProjectDetail() {
                       <span className="project-detail__credit-val">
                         {credit.value}
                       </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {hasExternalLinks && (
+            <section
+              className="project-detail__band"
+              aria-label="Official external links"
+            >
+              <h2 className="project-detail__band-label" data-reveal="up">
+                <span className="project-detail__band-index">
+                  {nextIndex()}
+                </span>
+                <span>Official Links</span>
+              </h2>
+              <div className="project-detail__band-content" data-reveal="up">
+                <ul className="project-detail__credits">
+                  {project.externalLinks.map((link) => (
+                    <li key={link.url} className="project-detail__credit-item">
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="editorial-link"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight
+                          size={13}
+                          strokeWidth={1.5}
+                          aria-hidden="true"
+                        />
+                      </a>
                     </li>
                   ))}
                 </ul>

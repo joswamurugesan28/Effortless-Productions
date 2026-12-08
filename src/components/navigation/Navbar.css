@@ -29,7 +29,7 @@
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.4rem, 2.8vw, 2.5rem);
+  gap: clamp(1.15rem, 2.2vw, 2.2rem);
 }
 
 .site-nav__item {
@@ -132,6 +132,10 @@
   color: var(--text-ivory);
 }
 
+.mobile-drawer__link--active {
+  color: var(--accent-gold);
+}
+
 .mobile-drawer__index {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -147,6 +151,17 @@
   color: var(--text-muted);
   border-top: 1px solid var(--border-umber);
   padding-top: 1.25rem;
+}
+
+@media (max-width: 960px) and (min-width: 768px) {
+  .site-nav {
+    gap: 1.05rem;
+  }
+
+  .site-nav__link {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+  }
 }
 
 @media (max-width: 767px) {

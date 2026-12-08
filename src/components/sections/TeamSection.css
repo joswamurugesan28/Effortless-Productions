@@ -173,6 +173,13 @@
   max-width: 50ch;
 }
 
+.team__recruitment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+
 @media (max-width: 1023px) {
   .team__header {
     grid-template-columns: 1fr;

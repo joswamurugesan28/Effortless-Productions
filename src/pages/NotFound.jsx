@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { usePageTransition } from '../animations/transitionAnimations';
+import { PageMeta } from '../components/ui/PageMeta';
 import { EpEmblem } from '../components/ui/EpEmblem';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { TransitionLink } from '../components/ui/TransitionLink';
@@ -16,6 +17,11 @@ export function NotFound() {
       className="not-found"
       aria-labelledby="not-found-title"
     >
+      <PageMeta
+        title="404 — Unmapped Threshold"
+        description="The requested page could not be found on Effortless Productions."
+      />
+
       <div className="container not-found__inner">
         <div className="not-found__visual">
           <EpEmblem variant="monogram" size={64} animated triggerOnScroll={false} />

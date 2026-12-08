@@ -6,8 +6,9 @@ import { KineticText } from '../ui/KineticText';
 import './PhilosophySection.css';
 
 export function PhilosophySection() {
-  const { id, eyebrow, statement, subStatement, pillars } =
-    siteContent.philosophy;
+  const { id, eyebrow, title, statement, subStatement } =
+    siteContent.studio.philosophy;
+  const pillars = siteContent.studio.exploration.pillars.slice(0, 3);
 
   return (
     <section
@@ -20,7 +21,9 @@ export function PhilosophySection() {
       </div>
 
       <div className="container philosophy__inner">
-        <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
+        <Eyebrow data-reveal="up">
+          {eyebrow} — {title}
+        </Eyebrow>
 
         <KineticText
           as="h2"
@@ -37,7 +40,7 @@ export function PhilosophySection() {
             {subStatement}
           </blockquote>
 
-          <ul className="philosophy__pillars" aria-label="Creative pillars">
+          <ul className="philosophy__pillars" aria-label="Core studio ideals">
             {pillars.map((pillar, idx) => (
               <li key={pillar} className="philosophy__pillar" data-reveal="up">
                 <span className="philosophy__pillar-index">

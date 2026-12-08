@@ -1,6 +1,6 @@
-export function handleSectionNavigation({
+export function handleAppNavigation({
   event,
-  item,
+  to,
   location,
   navigate,
   navigateWithTransition,
@@ -9,23 +9,22 @@ export function handleSectionNavigation({
   event.preventDefault();
   if (onBeforeNavigate) onBeforeNavigate();
 
-  if (location.pathname === '/') {
-    const targetEl = document.getElementById(item.sectionId);
-    if (targetEl) {
-      targetEl.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    const base = import.meta.env.BASE_URL || '/';
-    const nextUrl = item.sectionId === 'top' ? base : `${base}#${item.sectionId}`;
-    window.history.replaceState(null, '', nextUrl);
+  if (to === location.pathname && !location.hash) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
 
   if (navigateWithTransition) {
-    navigateWithTransition(item.to);
+    navigateWithTransition(to);
   } else {
-    navigate(item.to);
+    navigate(to);
   }
+}
+
+export function isRouteActive(pathname, to) {
+  if (to === '/') return pathname === '/';
+  if (to === '/games') {
+    return pathname === '/games' || pathname.startsWith('/games/');
+  }
+  return pathname === to;
 }

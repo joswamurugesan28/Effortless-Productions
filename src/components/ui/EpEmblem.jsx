@@ -84,7 +84,9 @@ export function EpEmblem({
           <span className="ep-emblem__title">
             {siteContent.brand.shortLabel}
           </span>
-          <span className="ep-emblem__sub">{siteContent.brand.location}</span>
+          <span className="ep-emblem__sub">
+            {siteContent.brand.philosophyTag}
+          </span>
         </span>
       )}
     </span>

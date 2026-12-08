@@ -77,8 +77,16 @@
 }
 
 .current-project__action {
-  grid-column: 9 / 13;
+  grid-column: 8 / 13;
   justify-self: end;
+}
+
+.current-project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.25rem 1.75rem;
 }
 
 .current-project__explore {

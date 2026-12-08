@@ -1,91 +1,106 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
-import { siteContent } from '../../data/siteContent';
+import { getPublishedSocials, siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import './ContactSection.css';
 
-export function ContactSection({ asPage = false }) {
+export function ContactSection() {
   const {
     id,
     eyebrow,
     heading,
     note,
-    generalEmail,
-    collaborationEmail,
-    socials,
-    unconfiguredNotice,
+    generalNote,
+    collaborationNote,
+    email,
   } = siteContent.contact;
 
-  const HeadingTag = asPage ? 'h1' : 'h2';
-  const hasAnyConfigured =
-    Boolean(generalEmail) ||
-    Boolean(collaborationEmail) ||
-    socials.some((item) => Boolean(item.url));
+  const publishedSocials = getPublishedSocials();
 
   return (
     <section id={id} className="contact" aria-labelledby="contact-heading">
       <div className="container contact__grid">
         <div className="contact__lead">
           <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
-          <HeadingTag
+          <h2
             id="contact-heading"
             className="contact__heading"
             data-reveal="clip"
           >
             {heading}
-          </HeadingTag>
+          </h2>
           <p className="contact__note" data-reveal="up">
             {note}
           </p>
-          <p className="contact__location" data-reveal="up">
-            {siteContent.brand.location}
-          </p>
+
+          {email && (
+            <div className="contact__direct" data-reveal="up">
+              <span className="contact__direct-label">
+                <Mail size={13} strokeWidth={1.5} aria-hidden="true" />
+                <span>Business Email</span>
+              </span>
+              <a
+                href={`mailto:${email}`}
+                className="contact__email"
+                data-magnetic
+              >
+                {email}
+              </a>
+            </div>
+          )}
         </div>
 
         <div className="contact__channels" data-reveal="up">
           <div className="contact__enquiry-grid">
             <div className="contact__channel">
-              <span className="contact__channel-label">
-                <Mail size={13} strokeWidth={1.5} aria-hidden="true" />
-                <span>General Enquiries</span>
-              </span>
-              {generalEmail ? (
-                <a href={`mailto:${generalEmail}`} className="contact__email">
-                  {generalEmail}
+              <span className="contact__channel-label">General Enquiries</span>
+              <p className="contact__channel-copy">{generalNote}</p>
+              {email && (
+                <a
+                  href={`mailto:${email}?subject=${encodeURIComponent(
+                    'General Enquiry — Effortless Productions'
+                  )}`}
+                  className="editorial-link"
+                  data-magnetic
+                >
+                  <span>Write to Studio</span>
                 </a>
-              ) : (
-                <span className="contact__pending">Configurable email</span>
               )}
             </div>
 
             <div className="contact__channel">
               <span className="contact__channel-label">
-                <Mail size={13} strokeWidth={1.5} aria-hidden="true" />
-                <span>Collaboration Enquiries</span>
+                Collaboration Enquiries
               </span>
-              {collaborationEmail ? (
+              <p className="contact__channel-copy">{collaborationNote}</p>
+              {email && (
                 <a
-                  href={`mailto:${collaborationEmail}`}
-                  className="contact__email"
+                  href={`mailto:${email}?subject=${encodeURIComponent(
+                    'Collaboration Enquiry — Effortless Productions'
+                  )}`}
+                  className="editorial-link"
+                  data-magnetic
                 >
-                  {collaborationEmail}
+                  <span>Propose Collaboration</span>
                 </a>
-              ) : (
-                <span className="contact__pending">Configurable email</span>
               )}
             </div>
           </div>
 
-          <div className="contact__socials-wrap">
-            <span className="contact__channel-label">Official Platforms</span>
-            <ul className="contact__socials" aria-label="Studio social platforms">
-              {socials.map((item) => (
-                <li key={item.id} className="contact__social-slot">
-                  {item.url ? (
+          {publishedSocials.length > 0 && (
+            <div className="contact__socials-wrap">
+              <span className="contact__channel-label">Official Platforms</span>
+              <ul
+                className="contact__socials"
+                aria-label="Official studio platforms"
+              >
+                {publishedSocials.map((item) => (
+                  <li key={item.id} className="contact__social-slot">
                     <a
                       href={item.url}
                       target="_blank"
                       rel="noreferrer"
                       className="editorial-link"
+                      data-magnetic
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight
@@ -94,21 +109,15 @@ export function ContactSection({ asPage = false }) {
                         aria-hidden="true"
                       />
                     </a>
-                  ) : (
-                    <>
-                      <span className="contact__social-name">{item.label}</span>
-                      <span className="contact__social-status">
-                        Link forthcoming
+                    {item.handle && (
+                      <span className="contact__social-handle">
+                        {item.handle}
                       </span>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {!hasAnyConfigured && (
-            <p className="contact__notice">{unconfiguredNotice}</p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
       </div>

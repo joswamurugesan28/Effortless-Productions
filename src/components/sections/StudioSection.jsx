@@ -6,8 +6,7 @@ import { KineticText } from '../ui/KineticText';
 import './StudioSection.css';
 
 export function StudioSection({ asPage = false }) {
-  const { id, eyebrow, heading, description, originNote, image } =
-    siteContent.studio;
+  const { id, eyebrow, heading, description, image } = siteContent.studio;
   const HeadingTag = asPage ? 'h1' : 'h2';
 
   return (
@@ -24,7 +23,7 @@ export function StudioSection({ asPage = false }) {
           />
           <div className="studio__caption">
             <span>{siteContent.brand.organization}</span>
-            <span>{siteContent.brand.location}</span>
+            <span>{siteContent.brand.discipline}</span>
           </div>
         </div>
 
@@ -49,7 +48,7 @@ export function StudioSection({ asPage = false }) {
           </p>
 
           <p className="studio__origin" data-reveal="up">
-            {originNote}
+            {siteContent.brand.philosophyTag}
           </p>
         </div>
       </div>

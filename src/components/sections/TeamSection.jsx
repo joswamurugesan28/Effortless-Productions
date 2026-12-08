@@ -1,19 +1,14 @@
-import { useLocation } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
-import { Eyebrow } from '../ui/Eyebrow';
-import { EditorialImage } from '../ui/EditorialImage';
-import { KineticText } from '../ui/KineticText';
-import { TransitionLink } from '../ui/TransitionLink';
+import { Eyebrow } from '../components/ui/Eyebrow';
+import { EditorialImage } from '../components/ui/EditorialImage';
+import { KineticText } from '../components/ui/KineticText';
+import { TransitionLink } from '../components/ui/TransitionLink';
 import './TeamSection.css';
 
-export function TeamSection({ asPage = false }) {
-  const location = useLocation();
-  const { id, eyebrow, heading, intro, members, recruitment } =
-    siteContent.team;
-
-  const HeadingTag = asPage ? 'h2' : 'h2';
-  const contactHref = location.pathname === '/' ? '#contact' : '/contact';
+export function TeamSection() {
+  const { id, eyebrow, heading, members, recruitment } = siteContent.team;
+  const { email } = siteContent.contact;
 
   return (
     <section id={id} className="team" aria-labelledby="team-heading">
@@ -22,18 +17,13 @@ export function TeamSection({ asPage = false }) {
           <div className="team__heading-wrap">
             <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
             <KineticText
-              as={HeadingTag}
+              as="h2"
               id="team-heading"
               text={heading}
               mode="words"
               className="team__heading"
             />
           </div>
-          {intro && (
-            <p className="team__intro" data-reveal="up">
-              {intro}
-            </p>
-          )}
         </div>
 
         {Array.isArray(members) && members.length > 0 && (
@@ -66,12 +56,6 @@ export function TeamSection({ asPage = false }) {
                   <h3 className="founder-card__name">{member.name}</h3>
                   <p className="founder-card__role">{member.role}</p>
                   <p className="founder-card__bio">{member.bio}</p>
-
-                  {Array.isArray(member.skills) && member.skills.length > 0 && (
-                    <div className="founder-card__focus">
-                      <span>Focus: {member.skills.join(' · ')}</span>
-                    </div>
-                  )}
                 </div>
               </article>
             ))}
@@ -99,21 +83,27 @@ export function TeamSection({ asPage = false }) {
                 {recruitment.description}
               </p>
 
-              {contactHref.startsWith('#') ? (
-                <a href={contactHref} className="editorial-link" data-magnetic>
-                  <span>{recruitment.ctaLabel}</span>
-                  <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              ) : (
+              <div className="team__recruitment-actions">
                 <TransitionLink
-                  to={contactHref}
+                  to="/contact"
                   className="editorial-link"
                   data-magnetic
                 >
                   <span>{recruitment.ctaLabel}</span>
                   <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                 </TransitionLink>
-              )}
+
+                {email && (
+                  <a
+                    href={`mailto:${email}`}
+                    className="editorial-link"
+                    data-magnetic
+                  >
+                    <Mail size={13} strokeWidth={1.5} aria-hidden="true" />
+                    <span>{email}</span>
+                  </a>
+                )}
+              </div>
             </div>
           </aside>
         )}

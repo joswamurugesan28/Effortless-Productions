@@ -16,7 +16,7 @@ export function computeWordmarkMetrics(titleEl, navContainerEl) {
   const currentFontPx = parseFloat(computedTitleStyle.fontSize) || 48;
 
   const headerHeight = vw < 768 ? 64 : 76;
-  const targetFontPx = vw < 768 ? 12.5 : vw < 1024 ? 15 : 17.5;
+  const targetFontPx = vw < 768 ? 12.5 : vw < 1024 ? 13.5 : 17.5;
   const navScale = Math.min(1, targetFontPx / currentFontPx);
 
   let navLeft = 20;

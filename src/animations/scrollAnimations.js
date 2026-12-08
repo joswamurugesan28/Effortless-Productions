@@ -11,85 +11,6 @@ export function useScrollAnimations(scopeRef, triggerKey) {
 
     const mm = gsap.matchMedia();
 
-    // Desktop-only horizontal scroll-driven sequence for Creative Disciplines
-    // Registered with refreshPriority: 1 so downstream ScrollTriggers receive pinSpacing offsets.
-    mm.add(
-      '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        const ctx = gsap.context(() => {
-          const section = scopeEl.querySelector('.disciplines');
-          if (!section) return;
-
-          const pinWrap = section.querySelector('.disciplines__pin');
-          const track = section.querySelector('.disciplines__track');
-          const progressBar = section.querySelector(
-            '.disciplines__progress-bar'
-          );
-          if (!pinWrap || !track) return;
-
-          const getScrollDistance = () =>
-            Math.max(0, track.scrollWidth - pinWrap.clientWidth);
-
-          if (getScrollDistance() <= 0) return;
-
-          const tween = gsap.to(track, {
-            x: () => -getScrollDistance(),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: pinWrap,
-              pin: true,
-              pinSpacing: true,
-              scrub: 0.55,
-              start: 'top top+=76',
-              end: () => `+=${getScrollDistance()}`,
-              anticipatePin: 1,
-              refreshPriority: 1,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          if (progressBar) {
-            gsap.fromTo(
-              progressBar,
-              { scaleX: 0 },
-              {
-                scaleX: 1,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: pinWrap,
-                  start: 'top top+=76',
-                  end: () => `+=${getScrollDistance()}`,
-                  scrub: true,
-                  invalidateOnRefresh: true,
-                },
-              }
-            );
-          }
-
-          gsap.utils.toArray('.discipline-plate', track).forEach((plate, idx) => {
-            if (idx === 0) return;
-            gsap.fromTo(
-              plate,
-              { opacity: 0.45 },
-              {
-                opacity: 1,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: plate,
-                  containerAnimation: tween,
-                  start: 'left 90%',
-                  end: 'left 55%',
-                  scrub: true,
-                },
-              }
-            );
-          });
-        }, scopeRef);
-
-        return () => ctx.revert();
-      }
-    );
-
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         // Generic editorial rise reveals
@@ -260,8 +181,7 @@ export function useScrollAnimations(scopeRef, triggerKey) {
         });
 
         // Philosophy section scroll-controlled watermark & monumental text motion
-        const philosophySection = scopeEl.querySelector('.philosophy');
-        if (philosophySection) {
+        scopeEl.querySelectorAll('.philosophy').forEach((philosophySection) => {
           const watermark = philosophySection.querySelector(
             '.philosophy__watermark'
           );
@@ -304,7 +224,7 @@ export function useScrollAnimations(scopeRef, triggerKey) {
               }
             );
           }
-        }
+        });
 
         ScrollTrigger.sort();
       }, scopeRef);

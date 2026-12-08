@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { siteContent } from '../../data/siteContent';
-import { handleSectionNavigation } from '../../app/navigation';
+import { handleAppNavigation, isRouteActive } from '../../app/navigation';
 import { useRouteTransition } from '../../animations/transitionAnimations';
 import './Navbar.css';
 
@@ -17,6 +17,7 @@ export function Navbar({
   const location = useLocation();
   const navigate = useNavigate();
   const { navigateWithTransition } = useRouteTransition();
+  const baseUrl = import.meta.env.BASE_URL || '/';
 
   useEffect(() => {
     if (menuOpen) {
@@ -56,24 +57,18 @@ export function Navbar({
   }, [menuOpen, navToggleRef, setMenuOpen]);
 
   const onNavClick = (event, item) =>
-    handleSectionNavigation({
+    handleAppNavigation({
       event,
-      item,
+      to: item.to,
       location,
       navigate,
       navigateWithTransition,
       onBeforeNavigate: () => setMenuOpen(false),
     });
 
-  const isNavActive = (item) => {
-    if (location.pathname === '/') {
-      if (item.sectionId === 'top' && !location.hash) return true;
-      return location.hash === `#${item.sectionId}`;
-    }
-    if (item.sectionId === 'games' && location.pathname.startsWith('/games')) {
-      return true;
-    }
-    return location.pathname === `/${item.sectionId}`;
+  const buildHref = (to) => {
+    if (to === '/') return baseUrl;
+    return `${baseUrl.replace(/\/$/, '')}${to}`;
   };
 
   return (
@@ -86,20 +81,24 @@ export function Navbar({
         />
         <div ref={navContainerRef} className="container site-header__inner">
           <nav className="site-nav" aria-label="Primary navigation">
-            {siteContent.navigation.map((item) => (
-              <div key={item.label} className="site-nav__item">
-                <a
-                  href={item.to}
-                  data-magnetic
-                  className={`site-nav__link ${
-                    isNavActive(item) ? 'site-nav__link--active' : ''
-                  }`.trim()}
-                  onClick={(event) => onNavClick(event, item)}
-                >
-                  {item.label}
-                </a>
-              </div>
-            ))}
+            {siteContent.navigation.map((item) => {
+              const active = isRouteActive(location.pathname, item.to);
+              return (
+                <div key={item.label} className="site-nav__item">
+                  <a
+                    href={buildHref(item.to)}
+                    data-magnetic
+                    aria-current={active ? 'page' : undefined}
+                    className={`site-nav__link ${
+                      active ? 'site-nav__link--active' : ''
+                    }`.trim()}
+                    onClick={(event) => onNavClick(event, item)}
+                  >
+                    {item.label}
+                  </a>
+                </div>
+              );
+            })}
           </nav>
 
           <button
@@ -124,25 +123,31 @@ export function Navbar({
           aria-label="Mobile navigation"
         >
           <ul className="mobile-drawer__list">
-            {siteContent.navigation.map((item, idx) => (
-              <li key={item.label}>
-                <a
-                  ref={idx === 0 ? firstLinkRef : undefined}
-                  href={item.to}
-                  className="mobile-drawer__link"
-                  onClick={(event) => onNavClick(event, item)}
-                >
-                  <span className="mobile-drawer__index">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span>{item.label}</span>
-                </a>
-              </li>
-            ))}
+            {siteContent.navigation.map((item, idx) => {
+              const active = isRouteActive(location.pathname, item.to);
+              return (
+                <li key={item.label}>
+                  <a
+                    ref={idx === 0 ? firstLinkRef : undefined}
+                    href={buildHref(item.to)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`mobile-drawer__link ${
+                      active ? 'mobile-drawer__link--active' : ''
+                    }`.trim()}
+                    onClick={(event) => onNavClick(event, item)}
+                  >
+                    <span className="mobile-drawer__index">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <p className="mobile-drawer__tagline">
-            {siteContent.brand.heroTagline}
+            {siteContent.brand.philosophyTag}
           </p>
         </div>
       )}

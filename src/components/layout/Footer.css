@@ -52,12 +52,14 @@
 }
 
 .site-footer__nav-link:hover,
-.site-footer__nav-link:focus-visible {
+.site-footer__nav-link:focus-visible,
+.site-footer__nav-link--active {
   color: var(--accent-gold);
 }
 
 .site-footer__nav-link:hover::after,
-.site-footer__nav-link:focus-visible::after {
+.site-footer__nav-link:focus-visible::after,
+.site-footer__nav-link--active::after {
   transform: scaleX(1);
 }
 
