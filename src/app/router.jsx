@@ -5,6 +5,7 @@ import { Studio } from '../pages/Studio';
 import { Games } from '../pages/Games';
 import { ProjectDetail } from '../pages/ProjectDetail';
 import { Contact } from '../pages/Contact';
+import { NotFound } from '../pages/NotFound';
 
 export const router = createBrowserRouter([
   {
@@ -16,7 +17,7 @@ export const router = createBrowserRouter([
       { path: 'games', element: <Games /> },
       { path: 'games/:slug', element: <ProjectDetail /> },
       { path: 'contact', element: <Contact /> },
-      { path: '*', element: <Home /> },
+      { path: '*', element: <NotFound /> },
     ],
   },
 ]);

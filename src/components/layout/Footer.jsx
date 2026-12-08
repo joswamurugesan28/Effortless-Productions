@@ -1,13 +1,15 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { siteContent } from '../../data/siteContent';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { getPublishedSocials, siteContent } from '../../data/siteContent';
 import { handleSectionNavigation } from '../../app/navigation';
+import { EpEmblem } from '../ui/EpEmblem';
 import './Footer.css';
 
 export function Footer() {
   const year = new Date().getFullYear();
   const location = useLocation();
   const navigate = useNavigate();
-  const socials = siteContent.contact.socials || [];
+  const publishedSocials = getPublishedSocials();
 
   const handleBackToTop = (event) => {
     event.preventDefault();
@@ -19,12 +21,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__identity">
-            <span className="site-footer__brand">
-              {siteContent.brand.shortLabel}
-            </span>
-            <span className="site-footer__descriptor">
-              {siteContent.footer.studioDescriptor}
-            </span>
+            <EpEmblem variant="lockup" size={40} animated />
           </div>
 
           <nav className="site-footer__nav" aria-label="Footer navigation">
@@ -45,21 +42,26 @@ export function Footer() {
 
         <div className="site-footer__bottom">
           <p className="site-footer__copyright">
-            © {year} {siteContent.brand.shortLabel}. All rights reserved.
+            © {year} {siteContent.brand.shortLabel} · {siteContent.brand.organization}
           </p>
 
           <div className="site-footer__right">
-            {socials.length > 0 && (
+            {publishedSocials.length > 0 && (
               <ul className="site-footer__socials" aria-label="Social links">
-                {socials.map((item) => (
-                  <li key={item.href}>
+                {publishedSocials.map((item) => (
+                  <li key={item.id}>
                     <a
-                      href={item.href}
+                      href={item.url}
                       target="_blank"
                       rel="noreferrer"
                       className="editorial-link"
                     >
-                      {item.label}
+                      <span>{item.label}</span>
+                      <ArrowUpRight
+                        size={13}
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
                     </a>
                   </li>
                 ))}
@@ -71,7 +73,8 @@ export function Footer() {
               className="editorial-link"
               onClick={handleBackToTop}
             >
-              {siteContent.footer.backToTopLabel} ↑
+              <span>{siteContent.footer.backToTopLabel}</span>
+              <ArrowUp size={13} strokeWidth={1.5} aria-hidden="true" />
             </a>
           </div>
         </div>
