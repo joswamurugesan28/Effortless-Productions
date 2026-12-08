@@ -8,13 +8,13 @@
 .team__header {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.5rem 2rem;
   align-items: end;
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
 }
 
 .team__heading-wrap {
-  grid-column: 1 / 8;
+  grid-column: 1 / 7;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
@@ -22,134 +22,181 @@
 
 .team__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-size: clamp(2.1rem, 4vw, 3.55rem);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.015em;
   color: var(--text-ivory);
 }
 
-.team__list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(3rem, 6vw, 5rem);
+.team__intro {
+  grid-column: 8 / 13;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--text-stone);
+  max-width: 46ch;
 }
 
-.team-member {
+.team__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
-  align-items: center;
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--border-umber);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: clamp(3.5rem, 6.5vw, 5.5rem);
 }
 
-.team-member__media {
-  grid-column: 1 / 5;
-}
-
-.team-member__body {
-  grid-column: 6 / 13;
+.founder-card {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+}
+
+.founder-card__meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-umber);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
-.team-member--reversed .team-member__media {
-  grid-column: 9 / 13;
-  order: 2;
+.founder-card__index {
+  color: var(--text-muted);
 }
 
-.team-member--reversed .team-member__body {
-  grid-column: 1 / 8;
-  order: 1;
+.founder-card__position {
+  color: var(--accent-bronze);
 }
 
-.team-member__role {
+.founder-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.founder-card__name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--text-ivory);
+}
+
+.founder-card__role {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-bronze);
+  color: var(--accent-gold);
 }
 
-.team-member__name {
+.founder-card__bio {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.12vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--text-stone);
+  max-width: 48ch;
+  margin-top: 0.25rem;
+}
+
+.founder-card__focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  padding-top: 0.85rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.team__recruitment {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(2rem, 4vw, 3.25rem);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-umber);
+  align-items: center;
+}
+
+.team__recruitment-lead {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.team__recruitment-heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.1;
   color: var(--text-ivory);
 }
 
-.team-member__bio {
+.team__recruitment-body {
+  grid-column: 7 / 13;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.team__recruitment-copy {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.7;
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  line-height: 1.68;
   color: var(--text-stone);
   max-width: 50ch;
 }
 
-.team__placeholder {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1.5rem 2rem;
-  padding: clamp(1.75rem, 4vw, 3rem);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-umber);
-  align-items: baseline;
-}
-
-.team__placeholder-title {
-  grid-column: 1 / 6;
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--text-ivory);
-}
-
-.team__placeholder-note {
-  grid-column: 7 / 13;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.65;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-stone);
-}
-
 @media (max-width: 1023px) {
-  .team__heading-wrap {
+  .team__header {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .team__heading-wrap,
+  .team__intro {
     grid-column: 1 / -1;
   }
 
-  .team__placeholder-title {
+  .team__grid {
+    gap: 2.5rem 1.75rem;
+  }
+
+  .team__recruitment-lead {
     grid-column: 1 / 6;
   }
 
-  .team__placeholder-note {
+  .team__recruitment-body {
     grid-column: 6 / 13;
   }
 }
 
 @media (max-width: 767px) {
-  .team-member,
-  .team__placeholder {
+  .team__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .team__recruitment {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
-  .team-member__media,
-  .team-member__body,
-  .team-member--reversed .team-member__media,
-  .team-member--reversed .team-member__body,
-  .team__placeholder-title,
-  .team__placeholder-note {
+  .team__recruitment-lead,
+  .team__recruitment-body {
     grid-column: 1 / -1;
-    order: initial;
-  }
-
-  .team-member__media {
-    max-width: 380px;
   }
 }
