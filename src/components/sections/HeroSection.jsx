@@ -1,4 +1,5 @@
 import { siteContent } from '../../data/siteContent';
+import { EpEmblem } from '../ui/EpEmblem';
 import './HeroSection.css';
 
 export function HeroSection({ heroRef }) {
@@ -31,6 +32,7 @@ export function HeroSection({ heroRef }) {
         <p className="hero__tagline">{siteContent.brand.heroTagline}</p>
 
         <a href={`#${siteContent.studio.id}`} className="hero__scroll">
+          <EpEmblem variant="emblem" size={22} className="hero__emblem" />
           <span>{scrollCue}</span>
           <span className="hero__scroll-line" aria-hidden="true" />
         </a>

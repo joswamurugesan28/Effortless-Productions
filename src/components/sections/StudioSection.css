@@ -7,7 +7,7 @@
 .studio__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(2.75rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.75rem);
   align-items: center;
 }
 
@@ -15,7 +15,7 @@
   grid-column: 1 / 6;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
 .studio__caption {
@@ -24,6 +24,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem 1rem;
+  padding-top: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.16em;
@@ -36,7 +37,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 1.85rem;
 }
 
 .studio__top-bar {
@@ -49,30 +50,39 @@
 
 .studio__heading {
   font-family: var(--font-display);
-  font-size: clamp(2.05rem, 3.8vw, 3.55rem);
+  font-size: clamp(2.25rem, 4.1vw, 3.95rem);
   font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   color: var(--text-ivory);
-  max-width: 18ch;
+  max-width: 17ch;
+}
+
+.studio__divider {
+  width: 3.25rem;
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background-color: var(--accent-bronze);
+  transform-origin: left center;
 }
 
 .studio__description {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.18vw, 1.15rem);
-  line-height: 1.72;
+  font-size: clamp(1.02rem, 1.22vw, 1.18rem);
+  line-height: 1.78;
   color: var(--text-stone);
-  max-width: 52ch;
+  max-width: 49ch;
 }
 
 .studio__origin {
   width: 100%;
-  padding-top: 1.25rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--border-umber);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.6;
-  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  line-height: 1.65;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent-bronze);
   max-width: 56ch;
@@ -90,14 +100,14 @@
 
   .studio__body {
     grid-column: 6 / 13;
-    gap: 1.25rem;
+    gap: 1.45rem;
   }
 }
 
 @media (max-width: 767px) {
   .studio__grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.25rem;
   }
 
   .studio__media,
@@ -111,6 +121,6 @@
   }
 
   .studio__body {
-    gap: 1.2rem;
+    gap: 1.35rem;
   }
 }

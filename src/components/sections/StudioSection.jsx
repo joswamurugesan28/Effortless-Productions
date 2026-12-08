@@ -19,6 +19,7 @@ export function StudioSection({ asPage = false }) {
             width={image.width}
             height={image.height}
             aspectRatio="1122 / 1402"
+            variant="monolith"
           />
           <div className="studio__caption">
             <span>{siteContent.brand.organization}</span>
@@ -32,9 +33,15 @@ export function StudioSection({ asPage = false }) {
             <EpEmblem variant="monogram" size={34} animated />
           </div>
 
-          <HeadingTag id="studio-heading" className="studio__heading" data-reveal="up">
+          <HeadingTag
+            id="studio-heading"
+            className="studio__heading"
+            data-reveal="clip"
+          >
             {heading}
           </HeadingTag>
+
+          <hr className="studio__divider" data-reveal="rule" />
 
           <p className="studio__description" data-reveal="up">
             {description}

@@ -1,45 +1,59 @@
 .philosophy {
-  padding-block: clamp(5.5rem, 12vw, 10.5rem);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(7rem, 15vw, 13.5rem);
   background-color: var(--bg-obsidian);
   border-top: 1px solid var(--border-umber);
   scroll-margin-top: var(--nav-height);
 }
 
+.philosophy__watermark {
+  position: absolute;
+  top: 50%;
+  right: clamp(-2rem, 4vw, 4rem);
+  transform: translateY(-50%);
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .philosophy__inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: clamp(2.5rem, 5vw, 4rem);
+  gap: clamp(2.75rem, 5.5vw, 4.5rem);
 }
 
 .philosophy__statement {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.9vw, 4.65rem);
+  font-size: clamp(2.4rem, 5.3vw, 5.15rem);
   font-weight: 400;
-  line-height: 1.07;
-  letter-spacing: -0.02em;
+  line-height: 1.03;
+  letter-spacing: -0.024em;
   color: var(--text-ivory);
-  max-width: 24ch;
+  max-width: 23ch;
 }
 
 .philosophy__footer {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2rem 1.5rem;
+  gap: 2.25rem 1.5rem;
   align-items: start;
   padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
 .philosophy__sub {
   grid-column: 1 / 7;
-  padding-left: 1.35rem;
+  padding-left: 1.5rem;
   border-left: 1px solid var(--accent-bronze);
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-size: clamp(1.45rem, 2.35vw, 2.05rem);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.32;
   color: var(--text-stone);
-  max-width: 34ch;
+  max-width: 32ch;
 }
 
 .philosophy__pillars {
@@ -49,18 +63,25 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.95rem;
 }
 
 .philosophy__pillar {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text-ivory);
+}
+
+.philosophy__pillar:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .philosophy__pillar-index {
@@ -78,9 +99,14 @@
 }
 
 @media (max-width: 767px) {
+  .philosophy__watermark {
+    right: -3rem;
+    opacity: 0.035;
+  }
+
   .philosophy__footer {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.25rem;
   }
 
   .philosophy__sub,

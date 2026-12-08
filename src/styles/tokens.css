@@ -1,10 +1,11 @@
 :root {
   /* Warm earthy dark palette */
   --bg-void: #000000;
+  --bg-matte: #060403;
   --bg-obsidian: #0c0907;
   --bg-primary: #17120e;
-  --bg-surface: #211a14;
-  --bg-elevated: #2a2119;
+  --bg-surface: #1e1712;
+  --bg-elevated: #271f17;
 
   /* Ink & typography colors */
   --text-ivory: #eee4d4;
@@ -19,6 +20,7 @@
   --border-umber: #4b3928;
   --border-strong: #80603c;
   --border-subtle: rgba(189, 141, 81, 0.22);
+  --border-hairline: rgba(189, 141, 81, 0.14);
 
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -27,9 +29,9 @@
   --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Fluid spacing & layout */
-  --gutter: clamp(1.25rem, 5vw, 4.5rem);
-  --section-space: clamp(5rem, 11vw, 10rem);
-  --max-width: 1360px;
+  --gutter: clamp(1.25rem, 5vw, 4.75rem);
+  --section-space: clamp(5.75rem, 11.5vw, 11rem);
+  --max-width: 1380px;
   --nav-height: 76px;
 
   /* Motion */

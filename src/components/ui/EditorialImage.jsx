@@ -7,6 +7,7 @@ export function EditorialImage({
   height,
   aspectRatio,
   objectPosition = 'center center',
+  variant = 'framed',
   monochrome = false,
   interactive = false,
   className = '',
@@ -15,21 +16,23 @@ export function EditorialImage({
 }) {
   return (
     <div
-      className={`editorial-frame ${
+      className={`editorial-frame editorial-frame--${variant} ${
         interactive ? 'editorial-frame--interactive' : ''
       } ${monochrome ? 'editorial-frame--monochrome' : ''} ${className}`.trim()}
       style={aspectRatio ? { aspectRatio } : undefined}
     >
-      <img
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        loading={loading}
-        decoding="async"
-        style={{ objectPosition }}
-        className={`editorial-frame__img ${imgClassName}`.trim()}
-      />
+      <div className="editorial-frame__inner">
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={loading}
+          decoding="async"
+          style={{ objectPosition }}
+          className={`editorial-frame__img ${imgClassName}`.trim()}
+        />
+      </div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { HairlineRule } from '../ui/HairlineRule';
+import { EpEmblem } from '../ui/EpEmblem';
 import './PhilosophySection.css';
 
 export function PhilosophySection() {
@@ -13,13 +14,17 @@ export function PhilosophySection() {
       className="philosophy"
       aria-labelledby="philosophy-statement"
     >
+      <div className="philosophy__watermark" aria-hidden="true">
+        <EpEmblem variant="monogram" size={260} monochrome label="" />
+      </div>
+
       <div className="container philosophy__inner">
         <Eyebrow data-reveal="up">{eyebrow}</Eyebrow>
 
         <h2
           id="philosophy-statement"
           className="philosophy__statement"
-          data-reveal="up"
+          data-reveal="clip"
         >
           {statement}
         </h2>
