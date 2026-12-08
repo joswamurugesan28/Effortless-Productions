@@ -1,9 +1,9 @@
 import { ArrowRight, Mail } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
-import { Eyebrow } from '../components/ui/Eyebrow';
-import { EditorialImage } from '../components/ui/EditorialImage';
-import { KineticText } from '../components/ui/KineticText';
-import { TransitionLink } from '../components/ui/TransitionLink';
+import { Eyebrow } from '../ui/Eyebrow';
+import { EditorialImage } from '../ui/EditorialImage';
+import { KineticText } from '../ui/KineticText';
+import { TransitionLink } from '../ui/TransitionLink';
 import './TeamSection.css';
 
 export function TeamSection() {
