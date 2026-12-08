@@ -9,7 +9,7 @@ export function RouteCurtain({ curtainRef }) {
       aria-hidden="true"
     >
       <div className="route-curtain__emblem">
-        <BrandLogo height={52} decorative />
+        <BrandLogo height={64} decorative />
       </div>
       <span className="route-curtain__label">Effortless Productions</span>
     </div>

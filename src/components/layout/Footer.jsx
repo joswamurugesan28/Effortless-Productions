@@ -29,7 +29,7 @@ export function Footer() {
       <div className="container">
         <div className="site-footer__top">
           <div className="site-footer__identity">
-            <BrandLogo variant="lockup" height={42} animated />
+            <BrandLogo variant="lockup" height={50} animated />
           </div>
 
           <nav className="site-footer__nav" aria-label="Footer navigation">

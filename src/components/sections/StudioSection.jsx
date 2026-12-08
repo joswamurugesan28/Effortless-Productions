@@ -30,7 +30,7 @@ export function StudioSection({ asPage = false }) {
         <div className="studio__body">
           <div className="studio__top-bar" data-reveal="up">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <BrandLogo height={30} animated />
+            <BrandLogo height={38} animated />
           </div>
 
           <KineticText

@@ -79,7 +79,7 @@ export function Home() {
         aria-labelledby="home-philosophy-heading"
       >
         <div className="home-philosophy__watermark" aria-hidden="true">
-          <BrandLogo variant="watermark" height={170} decorative />
+          <BrandLogo variant="watermark" height={220} decorative />
         </div>
 
         <div className="container home-philosophy__inner">

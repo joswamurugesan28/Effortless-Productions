@@ -17,7 +17,7 @@ export function PhilosophySection() {
       aria-labelledby="philosophy-statement"
     >
       <div className="philosophy__watermark" aria-hidden="true">
-        <BrandLogo variant="watermark" height={180} decorative />
+        <BrandLogo variant="watermark" height={240} decorative />
       </div>
 
       <div className="container philosophy__inner">

@@ -14,7 +14,7 @@ export function HeroSection({ heroRef }) {
     >
       <div className="hero__veil" aria-hidden="true" />
       <div className="hero__opening-mark" aria-hidden="true">
-        <BrandLogo height={48} decorative />
+        <BrandLogo height={64} decorative />
       </div>
 
       <div className="hero__media">
@@ -35,7 +35,7 @@ export function HeroSection({ heroRef }) {
         <p className="hero__tagline">{siteContent.brand.heroTagline}</p>
 
         <a href={`#${siteContent.studio.id}`} className="hero__scroll">
-          <BrandLogo height={24} className="hero__emblem" decorative />
+          <BrandLogo height={30} className="hero__emblem" decorative />
           <span>{scrollCue}</span>
           <span className="hero__scroll-line" aria-hidden="true" />
         </a>
