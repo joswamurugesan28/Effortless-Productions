@@ -10,6 +10,7 @@ export function BrandWordmark({ titleRef, onNavigateTop }) {
   const isHome = location.pathname === '/';
   const Tag = isHome ? 'h1' : 'div';
   const characters = Array.from(siteContent.brand.name);
+  const baseUrl = import.meta.env.BASE_URL || '/';
 
   const handleClick = (event) => {
     event.preventDefault();
@@ -18,7 +19,7 @@ export function BrandWordmark({ titleRef, onNavigateTop }) {
     if (isHome) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (location.hash) {
-        window.history.replaceState(null, '', '/');
+        window.history.replaceState(null, '', baseUrl);
       }
       return;
     }
@@ -33,7 +34,7 @@ export function BrandWordmark({ titleRef, onNavigateTop }) {
   return (
     <Tag ref={titleRef} className="brand-wordmark">
       <a
-        href="/"
+        href={baseUrl}
         className="brand-wordmark__link"
         aria-label={`${siteContent.brand.shortLabel} — Return to home`}
         onClick={handleClick}

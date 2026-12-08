@@ -17,7 +17,8 @@ export function handleSectionNavigation({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    const nextUrl = item.sectionId === 'top' ? '/' : `/#${item.sectionId}`;
+    const base = import.meta.env.BASE_URL || '/';
+    const nextUrl = item.sectionId === 'top' ? base : `${base}#${item.sectionId}`;
     window.history.replaceState(null, '', nextUrl);
     return;
   }
