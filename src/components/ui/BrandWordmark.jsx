@@ -1,10 +1,12 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { siteContent } from '../../data/siteContent';
+import { useRouteTransition } from '../../animations/transitionAnimations';
 import './BrandWordmark.css';
 
 export function BrandWordmark({ titleRef, onNavigateTop }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { navigateWithTransition } = useRouteTransition();
   const isHome = location.pathname === '/';
   const Tag = isHome ? 'h1' : 'div';
   const characters = Array.from(siteContent.brand.name);
@@ -21,7 +23,11 @@ export function BrandWordmark({ titleRef, onNavigateTop }) {
       return;
     }
 
-    navigate('/');
+    if (navigateWithTransition) {
+      navigateWithTransition('/');
+    } else {
+      navigate('/');
+    }
   };
 
   return (

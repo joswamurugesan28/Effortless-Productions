@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { getAnnouncedProjects, siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { HairlineRule } from '../ui/HairlineRule';
 import { EditorialImage } from '../ui/EditorialImage';
+import { TransitionLink } from '../ui/TransitionLink';
 import './CurrentProjectSection.css';
 
 export function CurrentProjectSection({ asPage = false }) {
@@ -50,7 +50,7 @@ export function CurrentProjectSection({ asPage = false }) {
             </div>
 
             <div className="current-project__stage" data-reveal="image">
-              <Link
+              <TransitionLink
                 to={`/games/${project.slug}`}
                 className="current-project__artwork-link"
                 aria-label={`${exploreLabel}: ${project.title}`}
@@ -64,7 +64,7 @@ export function CurrentProjectSection({ asPage = false }) {
                   variant="monolith"
                   interactive
                 />
-              </Link>
+              </TransitionLink>
             </div>
 
             <div className="current-project__footer" data-reveal="up">
@@ -73,7 +73,7 @@ export function CurrentProjectSection({ asPage = false }) {
               </p>
 
               <div className="current-project__action">
-                <Link
+                <TransitionLink
                   to={`/games/${project.slug}`}
                   className="current-project__explore"
                 >
@@ -84,7 +84,7 @@ export function CurrentProjectSection({ asPage = false }) {
                     className="current-project__explore-arrow"
                     aria-hidden="true"
                   />
-                </Link>
+                </TransitionLink>
               </div>
             </div>
           </article>

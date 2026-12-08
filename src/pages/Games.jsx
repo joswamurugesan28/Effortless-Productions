@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { getAnnouncedProjects, siteContent } from '../data/siteContent';
 import { usePageTransition } from '../animations/transitionAnimations';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { EditorialImage } from '../components/ui/EditorialImage';
+import { TransitionLink } from '../components/ui/TransitionLink';
 import './SubPageHeader.css';
 import './Games.css';
 
@@ -73,7 +73,7 @@ export function Games() {
             <div className="games-archive__list">
               {filteredProjects.map((project) => (
                 <article key={project.slug} className="games-archive__item">
-                  <Link
+                  <TransitionLink
                     to={`/games/${project.slug}`}
                     className="games-archive__media"
                     aria-label={`Explore ${project.title}`}
@@ -86,7 +86,7 @@ export function Games() {
                       aspectRatio="1672 / 941"
                       interactive
                     />
-                  </Link>
+                  </TransitionLink>
 
                   <div className="games-archive__body">
                     <span className="games-archive__label">
@@ -96,7 +96,7 @@ export function Games() {
                     <p className="games-archive__copy">
                       {project.shortDescription}
                     </p>
-                    <Link
+                    <TransitionLink
                       to={`/games/${project.slug}`}
                       className="editorial-link"
                     >
@@ -106,7 +106,7 @@ export function Games() {
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
-                    </Link>
+                    </TransitionLink>
                   </div>
                 </article>
               ))}

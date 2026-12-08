@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { siteContent } from '../../data/siteContent';
 import { handleSectionNavigation } from '../../app/navigation';
+import { useRouteTransition } from '../../animations/transitionAnimations';
 import './Navbar.css';
 
 export function Navbar({
@@ -15,6 +16,7 @@ export function Navbar({
   const wasOpenRef = useRef(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { navigateWithTransition } = useRouteTransition();
 
   useEffect(() => {
     if (menuOpen) {
@@ -59,6 +61,7 @@ export function Navbar({
       item,
       location,
       navigate,
+      navigateWithTransition,
       onBeforeNavigate: () => setMenuOpen(false),
     });
 

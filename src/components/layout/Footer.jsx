@@ -2,6 +2,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { getPublishedSocials, siteContent } from '../../data/siteContent';
 import { handleSectionNavigation } from '../../app/navigation';
+import { useRouteTransition } from '../../animations/transitionAnimations';
 import { EpEmblem } from '../ui/EpEmblem';
 import './Footer.css';
 
@@ -9,6 +10,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   const location = useLocation();
   const navigate = useNavigate();
+  const { navigateWithTransition } = useRouteTransition();
   const publishedSocials = getPublishedSocials();
 
   const handleBackToTop = (event) => {
@@ -31,7 +33,13 @@ export function Footer() {
                 href={item.to}
                 className="site-footer__nav-link"
                 onClick={(event) =>
-                  handleSectionNavigation({ event, item, location, navigate })
+                  handleSectionNavigation({
+                    event,
+                    item,
+                    location,
+                    navigate,
+                    navigateWithTransition,
+                  })
                 }
               >
                 {item.label}

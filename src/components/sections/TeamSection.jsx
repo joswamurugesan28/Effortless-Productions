@@ -1,8 +1,9 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { siteContent } from '../../data/siteContent';
 import { Eyebrow } from '../ui/Eyebrow';
 import { EditorialImage } from '../ui/EditorialImage';
+import { TransitionLink } from '../ui/TransitionLink';
 import './TeamSection.css';
 
 export function TeamSection({ asPage = false }) {
@@ -99,10 +100,10 @@ export function TeamSection({ asPage = false }) {
                   <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               ) : (
-                <Link to={contactHref} className="editorial-link">
+                <TransitionLink to={contactHref} className="editorial-link">
                   <span>{recruitment.ctaLabel}</span>
                   <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
-                </Link>
+                </TransitionLink>
               )}
             </div>
           </aside>

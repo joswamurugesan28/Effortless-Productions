@@ -3,6 +3,7 @@ export function handleSectionNavigation({
   item,
   location,
   navigate,
+  navigateWithTransition,
   onBeforeNavigate,
 }) {
   event.preventDefault();
@@ -21,5 +22,9 @@ export function handleSectionNavigation({
     return;
   }
 
-  navigate(item.to);
+  if (navigateWithTransition) {
+    navigateWithTransition(item.to);
+  } else {
+    navigate(item.to);
+  }
 }

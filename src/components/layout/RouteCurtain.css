@@ -1,0 +1,36 @@
+.route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-color: var(--bg-matte);
+  border-top: 1px solid var(--accent-bronze);
+  border-bottom: 1px solid var(--border-umber);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.route-curtain__emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.route-curtain__label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-curtain {
+    display: none;
+  }
+}

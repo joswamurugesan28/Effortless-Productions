@@ -1,10 +1,11 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import gsap from 'gsap';
 import { getAnnouncedProjects } from '../data/siteContent';
 import { EditorialImage } from '../components/ui/EditorialImage';
 import { HairlineRule } from '../components/ui/HairlineRule';
+import { TransitionLink } from '../components/ui/TransitionLink';
 import { NotFound } from './NotFound';
 import './ProjectDetail.css';
 
@@ -75,14 +76,17 @@ export function ProjectDetail() {
         {/* 1. Custom Cinematic Introduction */}
         <header className="project-detail__intro">
           <div className="project-detail__nav-row" data-project-intro>
-            <Link to="/games" className="editorial-link project-detail__back">
+            <TransitionLink
+              to="/games"
+              className="editorial-link project-detail__back"
+            >
               <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
               <span>Games Archive</span>
-            </Link>
+            </TransitionLink>
 
-            <Link to="/#games" className="editorial-link">
+            <TransitionLink to="/#games" className="editorial-link">
               <span>Homepage Showcase</span>
-            </Link>
+            </TransitionLink>
           </div>
 
           <HairlineRule data-project-intro />

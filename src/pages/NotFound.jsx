@@ -1,9 +1,9 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { usePageTransition } from '../animations/transitionAnimations';
 import { EpEmblem } from '../components/ui/EpEmblem';
 import { Eyebrow } from '../components/ui/Eyebrow';
+import { TransitionLink } from '../components/ui/TransitionLink';
 import './NotFound.css';
 
 export function NotFound() {
@@ -36,10 +36,10 @@ export function NotFound() {
             The route you followed lies beyond the mapped studio threshold. Return
             to the opening corridor to continue exploring Effortless Productions.
           </p>
-          <Link to="/" className="not-found__cta">
+          <TransitionLink to="/" className="not-found__cta">
             <ArrowLeft size={15} strokeWidth={1.5} aria-hidden="true" />
             <span>Return to Home</span>
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     </section>

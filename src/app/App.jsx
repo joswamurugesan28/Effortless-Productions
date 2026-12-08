@@ -1,14 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from '../components/navigation/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { RouteCurtain } from '../components/layout/RouteCurtain';
 import { BrandWordmark } from '../components/ui/BrandWordmark';
 import { useHeroAnimation } from '../animations/heroAnimation';
 import { useScrollAnimations } from '../animations/scrollAnimations';
+import {
+  RouteTransitionContext,
+  playCurtainEnter,
+  playCurtainExit,
+} from '../animations/transitionAnimations';
 
 export function App() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [menuOpenLocationKey, setMenuOpenLocationKey] = useState(null);
   const menuOpen = menuOpenLocationKey === location.key;
   const setMenuOpen = (next) => {
@@ -21,6 +28,9 @@ export function App() {
 
   const isHome = location.pathname === '/';
   const hasPlayedIntroRef = useRef(false);
+  const isMountedRef = useRef(false);
+  const pendingTransitionRef = useRef(false);
+  const isTransitioningRef = useRef(false);
 
   const rootRef = useRef(null);
   const heroRef = useRef(null);
@@ -28,9 +38,26 @@ export function App() {
   const navContainerRef = useRef(null);
   const headerBackdropRef = useRef(null);
   const navToggleRef = useRef(null);
+  const curtainRef = useRef(null);
 
   const skipIntroOnEntry = Boolean(
     isHome && location.hash && location.hash !== '#top'
+  );
+
+  const navigateWithTransition = useCallback(
+    (to) => {
+      if (isTransitioningRef.current) return;
+      const currentFull = `${location.pathname}${location.hash}`;
+      if (to === currentFull) return;
+
+      isTransitioningRef.current = true;
+      pendingTransitionRef.current = true;
+
+      playCurtainEnter(curtainRef.current, () => {
+        navigate(to);
+      });
+    },
+    [location.hash, location.pathname, navigate]
   );
 
   useHeroAnimation({
@@ -48,48 +75,67 @@ export function App() {
   useScrollAnimations(rootRef, location.pathname);
 
   useEffect(() => {
+    let timer = null;
+
     if (location.hash) {
       const targetId = location.hash.slice(1);
-      const timer = window.requestAnimationFrame(() => {
+      timer = window.requestAnimationFrame(() => {
         const targetEl = document.getElementById(targetId);
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: 'auto' });
         }
         ScrollTrigger.refresh();
       });
-      return () => window.cancelAnimationFrame(timer);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      ScrollTrigger.refresh();
     }
 
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    ScrollTrigger.refresh();
-    return undefined;
-  }, [location.pathname, location.hash]);
+    if (!isMountedRef.current) {
+      isMountedRef.current = true;
+    } else if (pendingTransitionRef.current) {
+      pendingTransitionRef.current = false;
+      isTransitioningRef.current = false;
+      playCurtainExit(curtainRef.current, { fromPopstate: false });
+    } else {
+      isTransitioningRef.current = false;
+      playCurtainExit(curtainRef.current, { fromPopstate: true });
+    }
+
+    return () => {
+      if (timer) window.cancelAnimationFrame(timer);
+    };
+  }, [location.pathname, location.hash, location.key]);
 
   return (
-    <div ref={rootRef} className="app-shell">
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
+    <RouteTransitionContext.Provider value={{ navigateWithTransition }}>
+      <div ref={rootRef} className="app-shell">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
 
-      <BrandWordmark
-        titleRef={titleRef}
-        onNavigateTop={() => setMenuOpen(false)}
-      />
+        <RouteCurtain curtainRef={curtainRef} />
 
-      <Navbar
-        navContainerRef={navContainerRef}
-        headerBackdropRef={headerBackdropRef}
-        navToggleRef={navToggleRef}
-        menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen}
-      />
+        <BrandWordmark
+          titleRef={titleRef}
+          onNavigateTop={() => setMenuOpen(false)}
+        />
 
-      <main id="main-content">
-        <Outlet context={{ heroRef }} />
-      </main>
+        <Navbar
+          navContainerRef={navContainerRef}
+          headerBackdropRef={headerBackdropRef}
+          navToggleRef={navToggleRef}
+          menuOpen={menuOpen}
+          setMenuOpen={setMenuOpen}
+        />
 
-      <Footer />
-    </div>
+        <main id="main-content">
+          <Outlet context={{ heroRef }} />
+        </main>
+
+        <Footer />
+      </div>
+    </RouteTransitionContext.Provider>
   );
 }
 
